@@ -1,8 +1,8 @@
 L2Fan 1
-launcher	167936	3a039a87a2276facf557a7b49a6901275cdfa5dedb729f86cbd0affbd89b8763	L2Fan.exe
-news	uk	На рецептах тепер видно, скільки їх у стосі. Працює /unstuck: до міста за 5 хвилин. Унизу можна обрати: на весь екран чи у вікні.
-news	en	Recipes now show how many you have in a stack. /unstuck works: back to town in 5 minutes. Below you can choose full screen or a window.
-news	es	Las recetas ya muestran cuántas tienes en el montón. /unstuck funciona: a la ciudad en 5 minutos. Abajo eliges pantalla completa o ventana.
+launcher	169472	719ee1751ab612d8719982a829d90302029b90dd228256508a15613e7ecba39b	L2Fan.exe
+news	uk	Вікно гри тепер можна рухати, тягнути за край і розгортати: оберіть унизу «Гра: у вікні». На рецептах видно їхню кількість.
+news	en	The game window can now be moved, resized and maximized: choose “Game: in a window” below. Recipes show how many you have.
+news	es	La ventana del juego ya se puede mover, cambiar de tamaño y maximizar: elige abajo «Juego: en ventana». Las recetas muestran cuántas tienes.
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
