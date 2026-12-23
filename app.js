@@ -14,7 +14,7 @@
     $$("[data-t-alt]").forEach(e => e.alt = t(e.dataset.tAlt));
     $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     $("#state").textContent = t(S.open ? "stateOpen" : "stateSoon"); $(".status").classList.toggle("open", S.open);
-    $("#rates").hidden = !S.rates; $("#rates").textContent = S.rates ? `${t("rates")} ${S.rates}` : "";
+    $("#rateBadge").hidden = !S.rates; $("#rateBadge").textContent = S.rates ? `${t("rates")} ${S.rates}` : "";
     $("#clientNote").textContent = !S.client ? t("clientSoon") : S.clientSize ? `ZIP, ${S.clientSize.toLocaleString(lang)} ${t("size")}` : "";
   }
   let saved = null; try { saved = localStorage.getItem("lang"); } catch {}

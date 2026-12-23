@@ -29,6 +29,7 @@
     <nav aria-label="Розділи" data-t-label="sections">
       <a href="#home" data-t="navHome">Головна</a>
       <a href="#why" data-t="navWhy">Переваги</a>
+      <a href="#rates" data-t="navRates">Рейти</a>
       <a href="#world" data-t="navWorld">Світ</a>
       <a href="#start" data-t="navStart">Як почати</a>
       <a href="#about" data-t="navAbout">Про сервер</a>
@@ -47,6 +48,7 @@
 <nav class="rail" aria-label="Швидкий перехід" data-t-label="quick">
   <a href="#home"><b data-t="railHome">Початок</b><span data-t="railHomeSub">Головна сторінка</span></a>
   <a href="#why"><b data-t="navWhy">Переваги</b><span data-t="railWhySub">Чому грати тут</span></a>
+  <a href="#rates"><b data-t="navRates">Рейти</b><span data-t="railRatesSub">Усе x4</span></a>
   <a href="#world"><b data-t="navWorld">Світ</b><span data-t="railWorldSub">Рейдові боси</span></a>
   <a href="#start"><b data-t="navStart">Як почати</b><span data-t="railStartSub">Три кроки</span></a>
   <a href="#about"><b data-t="navAbout">Про сервер</b><span data-t="railAboutSub">Інформація</span></a>
@@ -58,7 +60,7 @@
     <div class="status">
       <span class="state" id="state">Готуємо до запуску</span>
       <strong>Chronicle 1</strong>
-      <span class="rates" id="rates" hidden></span>
+      <span class="rates" id="rateBadge" hidden></span>
     </div>
     <div class="pitch">
       <h1><span data-t="server">Сервер</span> <img src="img/title.webp" width="1300" height="362" alt="Lineage II Chronicle 1"></h1>
@@ -79,6 +81,19 @@
       <article><img src="img/card-dwarf.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c3Tag">Ремесло</em>
         <div><h3 data-t="c3">Гномська кузня</h3><p data-t="c3Text">Гноми добувають рідкісні матеріали й кують спорядження. Добрий коваль потрібен кожному клану.</p></div></article>
     </div>
+  </section>
+
+  <section class="boost" id="rates">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <header><p data-t="ratesSub">Учетверо швидше, ніж на офіційному</p><h2 data-t="ratesTitle">Рейти сервера</h2></header>
+    <ul>
+      <li><b>x4</b><div><h3 data-t="r1">Досвід</h3><p data-t="r1Text">За монстрів і за завдання.</p></div></li>
+      <li><b>x4</b><div><h3 data-t="r2">Очки вмінь</h3><p data-t="r2Text">SP ростуть разом із досвідом, тож на вміння вистачить.</p></div></li>
+      <li><b>x4</b><div><h3 data-t="r3">Адена</h3><p data-t="r3Text">Більше в кожній купці з монстрів і в нагородах за завдання.</p></div></li>
+      <li><b>x4</b><div><h3 data-t="r4">Дроп</h3><p data-t="r4Text">Шанс, що монстр або рейдовий бос залишить здобич.</p></div></li>
+      <li><b>x4</b><div><h3 data-t="r5">Спойл</h3><p data-t="r5Text">Шанс гнома витягти матеріали з монстра.</p></div></li>
+      <li><b>x4</b><div><h3 data-t="r6">Завдання</h3><p data-t="r6Text">Предмети для завдань і нагороди за них.</p></div></li>
+    </ul>
   </section>
 
   <section class="world" id="world">
