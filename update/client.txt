@@ -1,8 +1,8 @@
 L2Fan 1
 launcher	167936	3a039a87a2276facf557a7b49a6901275cdfa5dedb729f86cbd0affbd89b8763	L2Fan.exe
-news	uk	Запрацювала команда /unstuck: повернення до міста за 5 хвилин. Унизу можна обрати, як відкривати гру: на весь екран чи у вікні. Лут у чаті підсвічується кольорами.
-news	en	The /unstuck command now works: back to town in 5 minutes. Below you can choose full screen or a window for the game. Loot is highlighted in the chat.
-news	es	Ya funciona el comando /unstuck: vuelves a la ciudad en 5 minutos. Abajo puedes elegir pantalla completa o ventana. El botín se resalta en el chat.
+news	uk	На рецептах тепер видно, скільки їх у стосі. Працює /unstuck: до міста за 5 хвилин. Унизу можна обрати: на весь екран чи у вікні.
+news	en	Recipes now show how many you have in a stack. /unstuck works: back to town in 5 minutes. Below you can choose full screen or a window.
+news	es	Las recetas ya muestran cuántas tienes en el montón. /unstuck funciona: a la ciudad en 5 minutos. Abajo eliges pantalla completa o ventana.
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -24,3 +24,5 @@ patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
 full	174377e762559390431a6570.gz
 file	System/NWindow.dll	1282068	730ea020559741ba6cf61f60f6d38e4b6568637f9a2c639ae746ca30e2aeb480
 patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	903beae9054d-730ea0205597.gz
+file	System/etcitemgrp.txt	2817398	33576ac93bccf5eff032b7e901b3d9aed6a2fe30c781f76ad871a63a8dd382dc
+patch	9be44a9869f7fabc84aebf5fbc6588024078ee887f67c275dc38abbdd210b3ee	9be44a9869f7-33576ac93bcc.gz
