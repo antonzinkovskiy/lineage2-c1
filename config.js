@@ -4,6 +4,7 @@ window.SITE = {
   client: "https://drive.google.com/file/d/11yUy6tWdYR_hLul-7blgcD5xwl9CgG3N/view?usp=sharing",  // посилання на архів клієнта; null робить кнопку неактивною
   torrent: "Lineage2-C1.torrent",  // розпакована папка клієнта торентом (scripts/make-torrent.py folder); null ховає посилання
   torrentZip: "Lineage2-C1-client.torrent",  // архів клієнта торентом (scripts/make-torrent.py); null ховає посилання
+  launcher: "update/L2Fan.exe",  // лаунчер, який оновлює клієнт (scripts/make-update.py); null ховає кнопку
   clientSize: 2.15,   // розмір архіву в гігабайтах
   rates: "x4",        // рядок на головному екрані; числа в розділі «Рейти» лежать в index.html
   links: { telegram: null, discord: "https://discord.gg/Kc6HYQgzNr", instagram: null, facebook: null }  // null ховає кнопку

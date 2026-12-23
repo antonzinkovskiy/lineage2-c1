@@ -100,6 +100,7 @@ h3{font:400 26px/1.15 var(--head);color:var(--gold)}
 .start li::after{content:"";position:absolute;left:50%;top:8px;width:46px;height:46px;margin-left:-23px;border:1px solid var(--ember);background:rgba(13,7,4,.8);transform:rotate(45deg)}
 .start li>p{margin-top:8px;color:#ecd8c4}
 .start .get{margin-top:20px}
+.start .launch{margin-top:20px}
 .btn[aria-disabled]{filter:grayscale(.75) brightness(.7);cursor:default}
 .start .note{margin-top:10px;font-size:15px;color:var(--dim)}
 .start .note a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}.start .note a:hover{color:var(--bone)}

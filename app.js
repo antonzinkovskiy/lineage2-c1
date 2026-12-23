@@ -26,6 +26,7 @@
 
   if (S.torrent) { $("#torrent").href = S.torrent; $("#torrent").hidden = false; }
   if (S.torrentZip) { $("#torrent-zip").href = S.torrentZip; $("#torrent-zip").hidden = false; }
+  if (S.launcher) { $("#launcher").href = S.launcher; $("#launcherBox").hidden = false; }
 
   const icons = {
     telegram: "M21.9 3.6 18.7 19c-.2 1-.9 1.300-1.800.8l-4.900-3.600-2.400 2.300c-.3.3-.5.5-1 .5l.4-5L18 5.800c.4-.4-.1-.6-.6-.2L6.200 12.600 1.400 11.100c-1-.3-1-1 .2-1.500L20.500 2.300c.9-.3 1.600.2 1.400 1.300Z",
