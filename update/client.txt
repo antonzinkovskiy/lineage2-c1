@@ -1,8 +1,8 @@
 L2Fan 1
 launcher	169472	719ee1751ab612d8719982a829d90302029b90dd228256508a15613e7ecba39b	L2Fan.exe
-news	uk	У чаті видно, чи спрацював спойл: зелений — так, червоний — ні. Вікно гри можна рухати й тягнути за край: оберіть унизу «Гра: у вікні».
-news	en	The chat shows whether Spoil worked: green for yes, red for no. The game window can be moved and resized: choose “Game: in a window” below.
-news	es	El chat muestra si Spoil funcionó: verde sí, rojo no. La ventana del juego se puede mover y cambiar de tamaño: elige abajo «Juego: en ventana».
+news	uk	У шахтах гномів тепер можна перебігати через рейки. У чаті видно, чи спрацював спойл: зелений — так, червоний — ні.
+news	en	In the dwarven mines you can now run across the rails. The chat shows whether Spoil worked: green for yes, red for no.
+news	es	En las minas de los enanos ya puedes cruzar los raíles corriendo. El chat muestra si Spoil funcionó: verde sí, rojo no.
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -13,8 +13,12 @@ file	StaticMeshes/Oren_HEV_S.usx	7390780	5ac3b8fa09b0ace0a48768be6504458047872d0
 patch	eedaf1b67b0010f9d890ba577c8ad9b04355095bb9bc7216e3588e4a4192466c	eedaf1b67b00-5ac3b8fa09b0.gz
 file	StaticMeshes/Ruins_Renewal_s.usx	4725342	ffdfde9368981c6d387caeb04bd1aea01833e3d8fb7abc17993757033ac4622b
 patch	ac9b9c194b4068149aaa3f79621536d0d379f28fd5bec55463bdf4de56131d04	ac9b9c194b40-ffdfde936898.gz
+file	StaticMeshes/Schtgart_Dwarf_MithrilMines_S.usx	16685335	2eb68e5a1a8ed51220c2bfc5f5bc06d7514e1640da0a90d38d21bba9d8985380
+patch	5e58375cf0f57e6df5dda9543b8da205b6867389c79b6d3e4a3204b9914312ee	5e58375cf0f5-2eb68e5a1a8e.gz
 file	StaticMeshes/Schtgart_Dwarf_Village_S.usx	7954248	86355d9ca0feb027adf9b123a1b5f6d99e7b9b7db4f66e690fbdb21b018f76d5
 patch	fe8b0fd0062c25f9f0e83e6e6ef87cdddcec9da68f20aca30a67f0db063cb23a	fe8b0fd0062c-86355d9ca0fe.gz
+file	StaticMeshes/Schtgart_Dwarf_startpoint_s.usx	1401274	9ba9dff0bde78442fa5031ce1b527afb83e633811c8964ece902ae96155ede80
+patch	70991e8ae5141f252065edcc6ee50d8e5f5b2e1f367a6f1021e285ba095fec5b	70991e8ae514-9ba9dff0bde7.gz
 file	StaticMeshes/interior_A_s.usx	11754632	0bf9f7e01506a96291f5905f2d1f5080f391b92a7eb3b8c86f57ac2668c88eb4
 patch	09c72049cd35633ed8b03443ea0b2715e257d0097cde1da98d357a53f7bf169a	09c72049cd35-0bf9f7e01506.gz
 file	StaticMeshes/world_bridge_S.usx	3845868	81a16e6e0159c96ed5e58bbab0c91fdb891802c4d97a3d0460754aa9b4c75cdb
