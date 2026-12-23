@@ -3,27 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сервер Lineage II Chronicle 1</title>
-<meta name="description" content="Сервер Lineage II Chronicle 1, Harbingers of War. Збирай клан, іди на облогу, здобудь замок.">
-<meta property="og:title" content="Сервер Lineage II Chronicle 1">
-<meta property="og:description" content="П’ять рас, облоги замків і рейдові боси. Завантаж готовий клієнт і заходь.">
+<!-- seo -->
+<title>Український сервер Lineage 2 C1 x4 без донату | L2Fan</title>
+<meta name="description" content="Безкоштовний український сервер Lineage 2 Chronicle 1, Harbingers of War. Рейти x4, без вайпів і донату, облоги замків, гномський крафт і готовий клієнт.">
+<link rel="canonical" href="https://l2fan.pp.ua/">
+<link rel="alternate" hreflang="uk" href="https://l2fan.pp.ua/">
+<link rel="alternate" hreflang="en" href="https://l2fan.pp.ua/en/">
+<link rel="alternate" hreflang="es" href="https://l2fan.pp.ua/es/">
+<link rel="alternate" hreflang="x-default" href="https://l2fan.pp.ua/en/">
+<meta property="og:site_name" content="L2Fan">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Український сервер Lineage 2 C1 x4 без донату | L2Fan">
+<meta property="og:description" content="Безкоштовний український сервер Lineage 2 Chronicle 1, Harbingers of War. Рейти x4, без вайпів і донату, облоги замків, гномський крафт і готовий клієнт.">
 <meta property="og:url" content="https://l2fan.pp.ua/">
 <meta property="og:image" content="https://l2fan.pp.ua/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "L2Fan", "alternateName": "l2fan.pp.ua", "url": "https://l2fan.pp.ua/", "inLanguage": "uk"}, {"@type": "GameServer", "name": "L2Fan", "url": "https://l2fan.pp.ua/", "description": "Безкоштовний український сервер Lineage 2 Chronicle 1, Harbingers of War. Рейти x4, без вайпів і донату, облоги замків, гномський крафт і готовий клієнт.", "game": {"@type": "VideoGame", "name": "Lineage II: Chronicle 1, Harbingers of War", "genre": "MMORPG", "gamePlatform": "PC"}}]}</script>
+<!-- /seo -->
 <meta name="theme-color" content="#0d0704">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23d9863a'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Spectral:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<!-- Український текст лежить тут. Англійський та іспанський лежать в i18n.js під тими самими ключами data-t. -->
+<!-- Український текст лежить тут. Англійський та іспанський лежать в i18n.js під тими самими ключами data-t.
+     Після змін запусти python scripts/build-site.py: він збирає en/, es/, sitemap.xml і блок seo. -->
 <a class="skip" href="#start" data-t="skip">Одразу до завантаження клієнта</a>
 
 <header class="top">
-  <a class="brand" href="#home"><img src="img/brand.webp" width="1100" height="184" alt="Lineage II"></a>
+  <a class="brand" href="#home"><img src="/img/brand.webp" width="1100" height="184" alt="Lineage II"></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-t-label="menu"><i></i></button>
   <div class="menu" id="menu">
     <nav aria-label="Розділи" data-t-label="sections">
@@ -35,9 +47,9 @@
       <a href="#about" data-t="navAbout">Про сервер</a>
     </nav>
     <div class="langs" role="group" aria-label="Мова сайту" data-t-label="language">
-      <button type="button" data-lang="uk" lang="uk">Українська</button>
-      <button type="button" data-lang="en" lang="en">English</button>
-      <button type="button" data-lang="es" lang="es">Español</button>
+      <a href="/" aria-current="page" lang="uk" hreflang="uk">Українська</a>
+      <a href="/en/" lang="en" hreflang="en">English</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
     </div>
   </div>
   <a class="btn small" href="#start" data-t="play">Грати</a>
@@ -58,27 +70,27 @@
   <section class="hero" id="home">
     <canvas class="embers" aria-hidden="true"></canvas>
     <div class="status">
-      <span class="state" id="state">Готуємо до запуску</span>
+      <span class="state" id="state" data-t="stateOpen">Сервер відкритий</span>
       <strong>Chronicle 1</strong>
       <span class="rates" id="rateBadge" hidden></span>
     </div>
     <div class="pitch">
-      <h1><span data-t="server">Сервер</span> <img src="img/title.webp" width="1300" height="362" alt="Lineage II Chronicle 1"></h1>
-      <p data-t="heroText">Повертаємось у Harbingers of War: п’ять рас, довгі походи, облоги замків і клан, з яким не страшно йти на дракона.</p>
+      <h1><span data-t="server">Український сервер</span> <img src="/img/title.webp" width="1300" height="362" alt="Lineage 2 Chronicle 1 (C1)" fetchpriority="high"></h1>
+      <p data-t="heroText">Lineage 2 перших хронік, Harbingers of War: рейти x4, без вайпів і без донату. П’ять рас, облоги замків і клан, з яким не страшно йти на дракона.</p>
       <a class="btn" href="#start" data-t="heroPlay">Почати гру</a>
     </div>
-    <img class="heroine" src="img/hero.webp" width="1245" height="1455" alt="Темна ельфійка з мечем" data-t-alt="heroAlt">
+    <img class="heroine" src="/img/hero.webp" width="1245" height="1455" alt="Темна ельфійка з мечем" data-t-alt="heroAlt">
   </section>
 
   <section class="why" id="why">
     <canvas class="embers" aria-hidden="true"></canvas>
     <header><p data-t="whySub">Чому варто грати в нас?</p><h2 data-t="whyTitle">Наші переваги</h2></header>
     <div class="cards">
-      <article><img src="img/card-chronicle.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c1Tag">Класика</em>
+      <article><img src="/img/card-chronicle.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c1Tag">Класика</em>
         <div><h3 data-t="c1">Перша хроніка</h3><p data-t="c1Text">Lineage II такою, якою вона була на початку: люди, ельфи, темні ельфи, орки та гноми, без пізніших доповнень.</p></div></article>
-      <article><img src="img/card-castles.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c2Tag">Клани</em>
+      <article><img src="/img/card-castles.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c2Tag">Клани</em>
         <div><h3 data-t="c2">Облоги замків</h3><p data-t="c2Text">Збери клан, домовся із союзниками та йди на штурм. Замок дістається тим, хто вистоїть до кінця облоги.</p></div></article>
-      <article><img src="img/card-dwarf.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c3Tag">Ремесло</em>
+      <article><img src="/img/card-dwarf.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c3Tag">Ремесло</em>
         <div><h3 data-t="c3">Гномська кузня</h3><p data-t="c3Text">Гноми добувають рідкісні матеріали й кують спорядження. Добрий коваль потрібен кожному клану.</p></div></article>
     </div>
     <ul class="vows">
@@ -130,9 +142,9 @@
     <canvas class="embers" aria-hidden="true"></canvas>
     <header><p data-t="aboutSub">Інформація</p><h2 data-t="aboutTitle">Про сервер</h2></header>
     <div class="cols">
-      <img src="img/about.webp" width="720" height="896" loading="lazy" alt="Темна ельфійка в залі з вогнищами" data-t-alt="aboutAlt">
+      <img src="/img/about.webp" width="720" height="896" loading="lazy" alt="Темна ельфійка в залі з вогнищами" data-t-alt="aboutAlt">
       <div>
-        <p data-t="a1">Тут збираються ті, хто пам’ятає перші хроніки, і ті, хто хоче побачити їх уперше.</p>
+        <p data-t="a1">L2Fan — український сервер Lineage 2 для тих, хто пам’ятає перші хроніки, і тих, хто хоче побачити їх уперше.</p>
         <p data-t="a2">Тут немає поспіху. Рівні даються працею, спорядження має ціну, а ім’я клану щось важить. Найкраще в цій грі роблять разом: тримають прохід, ведуть рейд, стоять на стінах замку.</p>
         <p data-t="a3">Ми робимо цей сервер для себе й друзів. Якщо тобі близька стара Lineage II, місце для тебе знайдеться.</p>
         <a class="btn" href="#start" data-t="aboutPlay">Приєднатися</a>
@@ -140,12 +152,29 @@
       </div>
     </div>
   </section>
+  <section class="faq" id="faq">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <header><p data-t="faqSub">Коротко про головне</p><h2 data-t="faqTitle">Питання про сервер</h2></header>
+    <div class="ask">
+      <details open><summary><h3 data-t="q1">Чим він відрізняється від інших українських серверів Lineage 2?</h3></summary><p data-t="q1a">Українські сервери Л2 здебільшого працюють на Interlude або High Five. Наш стоїть на перших хроніках, Chronicle 1: Harbingers of War, з рейтами x4. Це гра без сабкласів, третьої професії та інших пізніших доповнень.</p></details>
+      <details><summary><h3 data-t="q2">Чи справді грати можна безкоштовно?</h3></summary><p data-t="q2a">Так. Клієнт, обліковий запис і сама гра безкоштовні. Ми нічого не продаємо, тож купити перевагу неможливо.</p></details>
+      <details><summary><h3 data-t="q3">Який максимальний рівень?</h3></summary><p data-t="q3a">75. Першу професію беруть на 20 рівні, другу на 40. Перехід відкривають завдання, як і було в C1.</p></details>
+      <details><summary><h3 data-t="q4">Якою мовою гра?</h3></summary><p data-t="q4a">Інтерфейс клієнта англійський, як у справжньому C1. Сайт і наш Discord українською.</p></details>
+      <details><summary><h3 data-t="q5">Що потрібно, щоб почати?</h3></summary><p data-t="q5a">Комп’ютер із Windows 10 або 11 та близько 7 ГБ місця. Реєстрації на сайті немає: обліковий запис створюється, коли ти вперше входиш у гру.</p></details>
+      <details><summary><h3 data-t="q6">Як подивитися дроп і спойл монстра?</h3></summary><p data-t="q6a">Клацни монстра із затиснутим Shift. Відкриється вікно з предметами, їхньою кількістю та шансом на твоєму рівні.</p></details>
+      <details><summary><h3 data-t="q7">Чи є автолут, автопостріли та офлайн-торгівля?</h3></summary><p data-t="q7a">Є. Команди .autoloot і .autoshots вмикають автолут і автоматичні заряди душі та духу. Відкрита крамниця після команди .offline торгує без тебе до 7 днів. Усі команди показує .menu.</p></details>
+    </div>
+    <p class="more" data-uk><a href="/guide/">Гайд для новачка: раси, класи й команди</a></p>
+  </section>
 </main>
 
-<footer><img src="img/brand.webp" width="1100" height="184" alt="" loading="lazy"><p data-t="legal">Фанатський проєкт, не пов’язаний із NCSoft. Lineage II є торговельною маркою NCSoft Corporation.</p></footer>
+<footer>
+<nav aria-label="Сторінки" data-uk><a href="/guide/">Гайд для новачка</a></nav>
+<img src="/img/brand.webp" width="1100" height="184" alt="" loading="lazy"><p data-t="legal">Фанатський проєкт, не пов’язаний із NCSoft. Lineage II є торговельною маркою NCSoft Corporation.</p></footer>
 
-<script src="config.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<script src="/config.js"></script>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+<script src="/page.js"></script>
 </body>
 </html>
