@@ -1,8 +1,8 @@
 L2Fan 1
-launcher	169472	719ee1751ab612d8719982a829d90302029b90dd228256508a15613e7ecba39b	L2Fan.exe
-news	uk	У шахтах гномів тепер можна перебігати через рейки. У чаті видно, чи спрацював спойл: зелений — так, червоний — ні.
-news	en	In the dwarven mines you can now run across the rails. The chat shows whether Spoil worked: green for yes, red for no.
-news	es	En las minas de los enanos ya puedes cruzar los raíles corriendo. El chat muestra si Spoil funcionó: verde sí, rojo no.
+launcher	169472	33c3e89d4d0bb8d6f3b05387dbd8d795eb91923324a7fac9988c46c5f9bb4ec4	L2Fan.exe
+news	uk	Гра у вікні виправлена: чат, поля вводу й панелі стають на місце за будь-якого розміру, кліки влучають точно, розмір запам’ятовується.
+news	en	Window mode is fixed: chat, input fields and panels take their places at any size, clicks land where they should, the size is remembered.
+news	es	Modo ventana corregido: el chat, los campos y los paneles se colocan bien con cualquier tamaño, los clics aciertan y el tamaño se recuerda.
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -26,8 +26,9 @@ patch	baf9b882eff1513960f1c8fe93ebe5ad3ca8da1209583bdf21ca55c711e9ac33	baf9b882e
 file	System/CommandName-e.txt	6528	174377e762559390431a65701d5ab29a102523e5ad704bb484c140fa7af96b93
 patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
 full	174377e762559390431a6570.gz
-file	System/NWindow.dll	1282068	298741f5b4f75105ebddb0a01202cd6e2816c68731aad171f94c4d377e2efb00
-patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	903beae9054d-298741f5b4f7.gz
-patch	730ea020559741ba6cf61f60f6d38e4b6568637f9a2c639ae746ca30e2aeb480	730ea0205597-298741f5b4f7.gz
+file	System/NWindow.dll	1282068	cb8437737ef0afd997aaa0f11285bf9549c16ea2b619e8eeb3193a1a01d78deb
+patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	903beae9054d-cb8437737ef0.gz
+patch	298741f5b4f75105ebddb0a01202cd6e2816c68731aad171f94c4d377e2efb00	298741f5b4f7-cb8437737ef0.gz
+patch	730ea020559741ba6cf61f60f6d38e4b6568637f9a2c639ae746ca30e2aeb480	730ea0205597-cb8437737ef0.gz
 file	System/etcitemgrp.txt	2817398	33576ac93bccf5eff032b7e901b3d9aed6a2fe30c781f76ad871a63a8dd382dc
 patch	9be44a9869f7fabc84aebf5fbc6588024078ee887f67c275dc38abbdd210b3ee	9be44a9869f7-33576ac93bcc.gz
