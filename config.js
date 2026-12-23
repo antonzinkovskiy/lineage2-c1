@@ -5,5 +5,5 @@ window.SITE = {
   torrent: "Lineage2-C1-client.torrent",  // той самий архів торентом (scripts/make-torrent.py); null ховає посилання
   clientSize: 2.15,   // розмір архіву в гігабайтах
   rates: "x4",        // рядок на головному екрані; числа в розділі «Рейти» лежать в index.html
-  links: { telegram: null, discord: "https://discord.gg/CVRsAXHqmz", instagram: null, facebook: null }  // null ховає кнопку
+  links: { telegram: null, discord: "https://discord.gg/Kc6HYQgzNr", instagram: null, facebook: null }  // null ховає кнопку
 };
