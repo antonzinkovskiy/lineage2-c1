@@ -4,5 +4,5 @@ window.SITE = {
   client: "https://drive.google.com/file/d/11yUy6tWdYR_hLul-7blgcD5xwl9CgG3N/view?usp=sharing",  // посилання на архів клієнта; null робить кнопку неактивною
   clientSize: 2.15,   // розмір архіву в гігабайтах
   rates: "x4",        // рядок на головному екрані; числа в розділі «Рейти» лежать в index.html
-  links: { telegram: null, discord: null, instagram: null, facebook: null }  // null ховає кнопку
+  links: { telegram: null, discord: "https://discord.gg/CVRsAXHqmz", instagram: null, facebook: null }  // null ховає кнопку
 };

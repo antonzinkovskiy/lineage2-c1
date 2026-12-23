@@ -20,7 +20,7 @@ window.I18N = {
     startSub: "Three steps to the game", startTitle: "How to start",
     s1: "Download the client", s1Text: "It is already set up for this server, there is nothing to change.", download: "Download", s2: "Unpack the archive", s2Text: "Pick an ordinary folder such as D:\\Games. Program Files will not work.",
     s3: "Log in", s3Text: "Run Play.bat, choose a login and a password. Your account is created the first time you log in.",
-    aboutSub: "Information", aboutTitle: "About the server", aboutAlt: "Dark elf in a hall lit by fires",
+    aboutSub: "Information", discord: "Our Discord", aboutTitle: "About the server", aboutAlt: "Dark elf in a hall lit by fires",
     a1: "This is a place for those who remember the first chronicles and those who want to see them for the first time.", a2: "There is no rush here. Levels take work, equipment has a price and a clan’s name means something. The best of this game is done together: holding a pass, leading a raid, standing on castle walls.", a3: "We make this server for ourselves and our friends. If you love the old Lineage II, there is room for you here.", aboutPlay: "Join us",
     legal: "A fan project, not affiliated with NCSoft. Lineage II is a trademark of NCSoft Corporation.",
     stateOpen: "Server open", stateSoon: "Getting ready to launch", rates: "Rates", clientSoon: "The link will appear before launch", size: "GB"
@@ -44,7 +44,7 @@ window.I18N = {
     startSub: "Tres pasos para jugar", startTitle: "Cómo empezar",
     s1: "Descarga el cliente", s1Text: "Ya viene configurado para este servidor, no hay que cambiar nada.", download: "Descargar", s2: "Descomprime el archivo", s2Text: "Elige una carpeta normal, por ejemplo D:\\Games. Program Files no sirve.",
     s3: "Entra en el juego", s3Text: "Ejecuta Play.bat y elige un usuario y una contraseña. La cuenta se crea sola la primera vez que entras.",
-    aboutSub: "Información", aboutTitle: "El servidor", aboutAlt: "Elfa oscura en una sala iluminada por hogueras",
+    aboutSub: "Información", discord: "Nuestro Discord", aboutTitle: "El servidor", aboutAlt: "Elfa oscura en una sala iluminada por hogueras",
     a1: "Aquí se reúnen quienes recuerdan las primeras crónicas y quienes quieren verlas por primera vez.", a2: "Aquí no hay prisa. Los niveles cuestan trabajo, el equipo tiene su precio y el nombre de un clan pesa. Lo mejor de este juego se hace en grupo: defender un paso, dirigir una raid, aguantar en las murallas.", a3: "Hacemos este servidor para nosotros y nuestros amigos. Si te gusta la Lineage II de antes, aquí hay sitio para ti.", aboutPlay: "Unirse",
     legal: "Proyecto de fans, sin relación con NCSoft. Lineage II es una marca registrada de NCSoft Corporation.",
     stateOpen: "Servidor abierto", stateSoon: "Preparando la apertura", rates: "Ratios", clientSoon: "El enlace aparecerá antes de la apertura", size: "GB"

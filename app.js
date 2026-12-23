@@ -30,6 +30,7 @@
     instagram: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400Z",
     facebook: "M13.500 22v-8.500h2.900l.5-3.500h-3.400V7.800c0-1 .4-1.700 1.800-1.700H17V3.100A20 20 0 0 0 14.500 3C11.900 3 10 4.600 10 7.500V10H7v3.500h3V22h3.500Z"
   };
+  if (S.links.discord) { $("#discord").href = S.links.discord; $("#discord").hidden = false; }
   for (const [n, url] of Object.entries(S.links)) if (url && icons[n]) {
     const a = document.createElement("a"); a.href = url; a.rel = "noopener"; a.target = "_blank"; a.setAttribute("aria-label", n[0].toUpperCase() + n.slice(1));
     a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[n]}"/></svg>`; $("#social").append(a);

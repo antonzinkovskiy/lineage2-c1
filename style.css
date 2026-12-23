@@ -107,6 +107,9 @@ h3{font:400 26px/1.15 var(--head);color:var(--gold)}
 .cols img{border-radius:4px;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.5)}
 .cols p{max-width:36em;margin-bottom:18px;font-size:19px}
 .cols .btn{margin-top:12px}
+.chat{display:inline-block;margin:10px 0 0 30px;padding:8px 0;font:400 23px/1 var(--head);color:var(--gold);border-bottom:1px solid var(--ember)}
+.chat:hover{color:var(--bone)}
+.chat[hidden]{display:none}
 footer{padding:44px 20px 52px;text-align:center;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
 footer img{width:170px;margin:0 auto 16px}
 
