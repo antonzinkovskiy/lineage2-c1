@@ -83,6 +83,7 @@ h3{font:400 26px/1.15 var(--head);color:var(--gold)}
 .boost b{font:400 64px/1 var(--head);color:var(--gold);text-shadow:0 0 34px rgba(217,120,43,.6)}
 .boost li p,.limit p{margin-top:4px;color:#e6d2be}
 .limit{border-width:0 0 1px;border-bottom:1px solid var(--line)}
+.boost .auto li{display:block;border-top:0}
 
 .world{--pic:url(img/hall-c.webp);--veil:linear-gradient(rgba(13,7,4,.5),rgba(13,7,4,.62))}
 .world ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
