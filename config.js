@@ -1,0 +1,8 @@
+// Дані сервера для сайту. Щоб щось змінити, достатньо відредагувати цей файл.
+window.SITE = {
+  open: true,         // true, коли гравці вже можуть заходити
+  client: "https://drive.google.com/file/d/11yUy6tWdYR_hLul-7blgcD5xwl9CgG3N/view?usp=sharing",  // посилання на архів клієнта; null робить кнопку неактивною
+  clientSize: 2.15,   // розмір архіву в гігабайтах
+  rates: null,        // наприклад "x1"; null ховає рядок
+  links: { telegram: null, discord: null, instagram: null, facebook: null }  // null ховає кнопку
+};

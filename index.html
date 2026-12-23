@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сервер Lineage II Chronicle 1</title>
+<meta name="description" content="Сервер Lineage II Chronicle 1, Harbingers of War. Збирай клан, іди на облогу, здобудь замок.">
+<meta property="og:title" content="Сервер Lineage II Chronicle 1">
+<meta property="og:description" content="П’ять рас, облоги замків і рейдові боси. Завантаж готовий клієнт і заходь.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antonzinkovskiy.github.io/lineage2-c1/">
+<meta property="og:image" content="https://antonzinkovskiy.github.io/lineage2-c1/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0704">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23d9863a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Spectral:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Український текст лежить тут. Англійський та іспанський лежать в i18n.js під тими самими ключами data-t. -->
+<a class="skip" href="#start" data-t="skip">Одразу до завантаження клієнта</a>
+
+<header class="top">
+  <a class="brand" href="#home"><img src="img/brand.webp" width="1100" height="184" alt="Lineage II"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-t-label="menu"><i></i></button>
+  <div class="menu" id="menu">
+    <nav aria-label="Розділи" data-t-label="sections">
+      <a href="#home" data-t="navHome">Головна</a>
+      <a href="#why" data-t="navWhy">Переваги</a>
+      <a href="#world" data-t="navWorld">Світ</a>
+      <a href="#start" data-t="navStart">Як почати</a>
+      <a href="#about" data-t="navAbout">Про сервер</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Мова сайту" data-t-label="language">
+      <button type="button" data-lang="uk" lang="uk">Українська</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="es" lang="es">Español</button>
+    </div>
+  </div>
+  <a class="btn small" href="#start" data-t="play">Грати</a>
+</header>
+
+<div class="social" id="social"></div>
+
+<nav class="rail" aria-label="Швидкий перехід" data-t-label="quick">
+  <a href="#home"><b data-t="railHome">Початок</b><span data-t="railHomeSub">Головна сторінка</span></a>
+  <a href="#why"><b data-t="navWhy">Переваги</b><span data-t="railWhySub">Чому грати тут</span></a>
+  <a href="#world"><b data-t="navWorld">Світ</b><span data-t="railWorldSub">Рейдові боси</span></a>
+  <a href="#start"><b data-t="navStart">Як почати</b><span data-t="railStartSub">Три кроки</span></a>
+  <a href="#about"><b data-t="navAbout">Про сервер</b><span data-t="railAboutSub">Інформація</span></a>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <div class="status">
+      <span class="state" id="state">Готуємо до запуску</span>
+      <strong>Chronicle 1</strong>
+      <span class="rates" id="rates" hidden></span>
+    </div>
+    <div class="pitch">
+      <h1><span data-t="server">Сервер</span> <img src="img/title.webp" width="1300" height="362" alt="Lineage II Chronicle 1"></h1>
+      <p data-t="heroText">Повертаємось у Harbingers of War: п’ять рас, довгі походи, облоги замків і клан, з яким не страшно йти на дракона.</p>
+      <a class="btn" href="#start" data-t="heroPlay">Почати гру</a>
+    </div>
+    <img class="heroine" src="img/hero.webp" width="1245" height="1455" alt="Темна ельфійка з мечем" data-t-alt="heroAlt">
+  </section>
+
+  <section class="why" id="why">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <header><p data-t="whySub">Чому варто грати в нас?</p><h2 data-t="whyTitle">Наші переваги</h2></header>
+    <div class="cards">
+      <article><img src="img/card-chronicle.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c1Tag">Класика</em>
+        <div><h3 data-t="c1">Перша хроніка</h3><p data-t="c1Text">Lineage II такою, якою вона була на початку: люди, ельфи, темні ельфи, орки та гноми, без пізніших доповнень.</p></div></article>
+      <article><img src="img/card-castles.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c2Tag">Клани</em>
+        <div><h3 data-t="c2">Облоги замків</h3><p data-t="c2Text">Збери клан, домовся із союзниками та йди на штурм. Замок дістається тим, хто вистоїть до кінця облоги.</p></div></article>
+      <article><img src="img/card-dwarf.webp" width="720" height="896" loading="lazy" alt=""><em data-t="c3Tag">Ремесло</em>
+        <div><h3 data-t="c3">Гномська кузня</h3><p data-t="c3Text">Гноми добувають рідкісні матеріали й кують спорядження. Добрий коваль потрібен кожному клану.</p></div></article>
+    </div>
+  </section>
+
+  <section class="world" id="world">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <header><p data-t="worldSub">Куди поведеш свій клан?</p><h2 data-t="worldTitle">Рейдові боси</h2></header>
+    <ul>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9v7m0 0c-4 0-6 3-6 6s2 5 6 5 6-2 6-5-2-6-6-6Zm0 11c-5 0-7 4-7 7s3 6 7 6 7-3 7-6-2-7-7-7ZM21 10l-5-5m11 5 5-5M18 20 8 15m22 5 10-5M18 25 7 27m23-2 11 2M18 32l-9 8m21-8 9 8"/></svg><h3 data-t="b1">Королева мурах</h3><p data-t="b1Text">Мурашине гніздо. Сидить під землею серед свого виводку.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 14v20L24 43 8 34V14L24 5Zm0 11 7 4v8l-7 4-7-4v-8l7-4Zm0-11v11m0 16v11M8 14l9 6m14 8 9 6M40 14l-9 6m-14 8-9 6"/></svg><h3 data-t="b2">Ядро</h3><p data-t="b2Text">Вежа Крума. У глибині вежі його досі охороняють механізми.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40c2-14 7-24 16-24s14 10 16 24M24 16V6m-8 14L8 9m24 11 8-11M16 40c1-8 4-13 8-13s7 5 8 13M4 40h40"/></svg><h3 data-t="b3">Орфен</h3><p data-t="b3Text">Море спор. Щойно бій іде не за її планом, тікає до гнізда.</p></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12c8 0 12 4 14 10l4-8 4 8c2-6 6-10 14-10-2 5-2 8 0 13-6-1-9 1-11 5l-7 12-7-12c-2-4-5-6-11-5 2-5 2-8 0-13Zm15 16h.1m5.8 0h.1"/></svg><h3 data-t="b4">Антарас</h3><p data-t="b4Text">Дракон землі спить у глибині печери. Будити його варто лише великим союзом.</p></li>
+    </ul>
+  </section>
+
+  <section class="start" id="start">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <header><p data-t="startSub">Три кроки до гри</p><h2 data-t="startTitle">Як почати</h2></header>
+    <ol>
+      <li><h3 data-t="s1">Завантаж клієнт</h3><p data-t="s1Text">Він уже налаштований під цей сервер, змінювати нічого не треба.</p>
+        <p class="get"><a class="btn small" id="client" data-t="download">Завантажити</a></p><p class="note" id="clientNote"></p></li>
+      <li><h3 data-t="s2">Розпакуй архів</h3><p data-t="s2Text">Вибери звичайну папку, наприклад D:\Games. Program Files не підходить.</p></li>
+      <li><h3 data-t="s3">Заходь у гру</h3><p data-t="s3Text">Запусти Play.bat, придумай логін і пароль. Обліковий запис створиться сам під час першого входу.</p></li>
+    </ol>
+  </section>
+
+  <section class="about" id="about">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <header><p data-t="aboutSub">Інформація</p><h2 data-t="aboutTitle">Про сервер</h2></header>
+    <div class="cols">
+      <img src="img/about.webp" width="720" height="896" loading="lazy" alt="Темна ельфійка в залі з вогнищами" data-t-alt="aboutAlt">
+      <div>
+        <p data-t="a1">Тут збираються ті, хто пам’ятає перші хроніки, і ті, хто хоче побачити їх уперше.</p>
+        <p data-t="a2">Тут немає поспіху. Рівні даються працею, спорядження має ціну, а ім’я клану щось важить. Найкраще в цій грі роблять разом: тримають прохід, ведуть рейд, стоять на стінах замку.</p>
+        <p data-t="a3">Ми робимо цей сервер для себе й друзів. Якщо тобі близька стара Lineage II, місце для тебе знайдеться.</p>
+        <a class="btn" href="#start" data-t="aboutPlay">Приєднатися</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><img src="img/brand.webp" width="1100" height="184" alt="" loading="lazy"><p data-t="legal">Фанатський проєкт, не пов’язаний із NCSoft. Lineage II є торговельною маркою NCSoft Corporation.</p></footer>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
