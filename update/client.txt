@@ -1,8 +1,8 @@
 L2Fan 1
-launcher	162304	7c68f8a85dc7a0f95b313e0668ce7d69ae0ab1a475751cc5d208442ecf43cd3f	L2Fan.exe
-news	uk	Чат підсвічує здобич: досвід зелений, адена золота, предмети блакитні. Пороги, на яких застрягали гравці, виправлено.
-news	en	The chat now highlights your gains: experience in green, adena in gold, items in blue. Doorsteps that blocked players are fixed.
-news	es	El chat resalta lo que ganas: experiencia en verde, adena en dorado y objetos en azul. Se corrigieron los umbrales que bloqueaban el paso.
+launcher	167936	3a039a87a2276facf557a7b49a6901275cdfa5dedb729f86cbd0affbd89b8763	L2Fan.exe
+news	uk	Запрацювала команда /unstuck: повернення до міста за 5 хвилин. Унизу можна обрати, як відкривати гру: на весь екран чи у вікні. Лут у чаті підсвічується кольорами.
+news	en	The /unstuck command now works: back to town in 5 minutes. Below you can choose full screen or a window for the game. Loot is highlighted in the chat.
+news	es	Ya funciona el comando /unstuck: vuelves a la ciudad en 5 minutos. Abajo puedes elegir pantalla completa o ventana. El botín se resalta en el chat.
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -19,5 +19,8 @@ file	StaticMeshes/interior_A_s.usx	11754632	0bf9f7e01506a96291f5905f2d1f5080f391
 patch	09c72049cd35633ed8b03443ea0b2715e257d0097cde1da98d357a53f7bf169a	09c72049cd35-0bf9f7e01506.gz
 file	StaticMeshes/world_bridge_S.usx	3845868	81a16e6e0159c96ed5e58bbab0c91fdb891802c4d97a3d0460754aa9b4c75cdb
 patch	baf9b882eff1513960f1c8fe93ebe5ad3ca8da1209583bdf21ca55c711e9ac33	baf9b882eff1-81a16e6e0159.gz
+file	System/CommandName-e.txt	6528	174377e762559390431a65701d5ab29a102523e5ad704bb484c140fa7af96b93
+patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
+full	174377e762559390431a6570.gz
 file	System/NWindow.dll	1282068	730ea020559741ba6cf61f60f6d38e4b6568637f9a2c639ae746ca30e2aeb480
 patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	903beae9054d-730ea0205597.gz
