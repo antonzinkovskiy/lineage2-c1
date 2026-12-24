@@ -1,5 +1,5 @@
 L2Fan 1
-launcher	188928	eec348e7fad873468770d5b96651865264d6f5f86d613594253265d1cb1eb2d1	L2Fan.exe
+launcher	191488	36f027e5253acc0b6d377e8eb6bbd96605872e2dbe55c3c2b35b71f2bbe3bd19	L2Fan.exe
 news	uk	Нове: HD-текстури можна вибирати групами. Біля кожної видно, на скільки більше пам’яті займе гра. Лаунчер тепер є й китайською.
 news	en	New: choose HD textures by group. Each one shows how much more memory the game will take. The launcher now speaks Chinese too.
 news	es	Nuevo: elige las texturas HD por grupos. Cada uno indica cuánta memoria más usará el juego. El lanzador ya está también en chino.
