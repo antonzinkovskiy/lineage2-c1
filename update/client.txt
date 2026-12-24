@@ -1,9 +1,9 @@
 L2Fan 1
 launcher	191488	36f027e5253acc0b6d377e8eb6bbd96605872e2dbe55c3c2b35b71f2bbe3bd19	L2Fan.exe
-news	uk	Гра більше не вилітає через брак пам’яті з HD-текстурами: клієнту доступно 4 ГБ замість 2. Сидячи можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у його вікні.
-news	en	The game no longer crashes for lack of memory with HD textures: the client can use 4 GB instead of 2. You can target monsters, NPCs and players while sitting. Big inventory: “+” in its window.
-news	es	El juego ya no se cierra por falta de memoria con las texturas HD: el cliente puede usar 4 GB en vez de 2. Puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana.
-news	zh	使用高清材质时，游戏不再因内存不足而崩溃：客户端可用内存从2 GB增加到4 GB。坐下时可以选中怪物、NPC和玩家。大背包：点击其窗口中的“+”。
+news	uk	Видно, коли моба скуто корінням (Dryad Root), приспано (Sleep) чи паралізовано (Anchor). Гра більше не вилітає через брак пам’яті з HD-текстурами: клієнту доступно 4 ГБ замість 2. Сидячи можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у його вікні.
+news	en	You can see when a monster is held by roots (Dryad Root), asleep (Sleep) or paralysed (Anchor). The game no longer crashes for lack of memory with HD textures: the client can use 4 GB instead of 2. You can target monsters, NPCs and players while sitting. Big inventory: “+” in its window.
+news	es	Se ve cuando un monstruo está atrapado por raíces (Dryad Root), dormido (Sleep) o paralizado (Anchor). El juego ya no se cierra por falta de memoria con las texturas HD: el cliente puede usar 4 GB en vez de 2. Puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana.
+news	zh	现在可以看到怪物被缠绕（Dryad Root）、睡眠（Sleep）或麻痹（Anchor）的效果。使用高清材质时，游戏不再因内存不足而崩溃：客户端可用内存从2 GB增加到4 GB。坐下时可以选中怪物、NPC和玩家。大背包：点击其窗口中的“+”。
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -27,8 +27,9 @@ patch	baf9b882eff1513960f1c8fe93ebe5ad3ca8da1209583bdf21ca55c711e9ac33	baf9b882e
 file	System/CommandName-e.txt	6528	174377e762559390431a65701d5ab29a102523e5ad704bb484c140fa7af96b93
 patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
 full	174377e762559390431a6570.gz
-file	System/Engine.dll	7057428	bc73f3f259ea0b23a196f5e6190b690af3896242369131204bf4abd8ab073864
-patch	ea47cdc8997d679e124d9b55c97a8aac4def53066c6cfcd4f6381fa3c9722cce	ea47cdc8997d-bc73f3f259ea.gz
+file	System/Engine.dll	7057428	faf6f13e0b164bfe010b630ba960176f981c1b68a518b36ae0008bb75a337c37
+patch	ea47cdc8997d679e124d9b55c97a8aac4def53066c6cfcd4f6381fa3c9722cce	ea47cdc8997d-faf6f13e0b16.gz
+patch	bc73f3f259ea0b23a196f5e6190b690af3896242369131204bf4abd8ab073864	bc73f3f259ea-faf6f13e0b16.gz
 file	System/L2.exe	225300	339faf29bfdc3bd414ad7830ae841eeeeab92c2f4acdf0fb611713a6eb2227ae
 patch	62189f593eb53682861cd1789241eea07eb18fa78c5dae9c7ea2b1229a9fc6fe	62189f593eb5-339faf29bfdc.gz
 file	System/NWindow.dll	1294356	424840152527c65a8034008fcfe87cec35f878b1fda4c0112cb41581ef95a862
