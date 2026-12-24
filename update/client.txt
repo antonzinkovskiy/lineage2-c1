@@ -39,7 +39,7 @@ full	893150406fdcc8a4334297e1.gz
 file	System/etcitemgrp.txt	2817398	33576ac93bccf5eff032b7e901b3d9aed6a2fe30c781f76ad871a63a8dd382dc
 patch	9be44a9869f7fabc84aebf5fbc6588024078ee887f67c275dc38abbdd210b3ee	9be44a9869f7-33576ac93bcc.gz
 hdurl	https://github.com/antonzinkovskiy/l2fan-textures/releases/download/hd1/
-hdgroup	places	75	Острів Мовців та Ельмор	Talking Island and Elmore	Isla Parlante y Elmore	说话之岛与艾尔摩（Elmore）
+hdgroup	places	75	Talking Island, Elmore	Talking Island, Elmore	Talking Island, Elmore	Talking Island, Elmore
 hd	Textures/field_deco_T.utx	53458590	597d91528f4fb3dd41bf11aa47f9e80acf1abf7527e407821cc82794fcb66184
 hdpart	597d91528f4f.00	9000000	74995cb78df8908c5499694a87d103fdd76afcb04c125094e7886280a632503f
 hdpart	597d91528f4f.01	9000000	611b4a6cf857f9b10a3b36400a3bbccbcffacd70b091730b41db3861549595ea
