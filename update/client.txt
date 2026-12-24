@@ -1,9 +1,9 @@
 L2Fan 1
 launcher	191488	36f027e5253acc0b6d377e8eb6bbd96605872e2dbe55c3c2b35b71f2bbe3bd19	L2Fan.exe
-news	uk	Нове: HD-текстури можна вибирати групами. Біля кожної видно, на скільки більше пам’яті займе гра. Лаунчер тепер є й китайською.
-news	en	New: choose HD textures by group. Each one shows how much more memory the game will take. The launcher now speaks Chinese too.
-news	es	Nuevo: elige las texturas HD por grupos. Cada uno indica cuánta memoria más usará el juego. El lanzador ya está también en chino.
-news	zh	新功能：高清材质可以按组选择，每组都会显示游戏大约多占用多少内存。启动器现已支持中文。
+news	uk	Нове: велика карта. Відкрийте карту (Alt+M) і натисніть «+» під кнопкою пошуку себе, «−» поверне маленьку.
+news	en	New: a big map. Open the map (Alt+M) and press "+" under the button that finds you; "−" brings back the small one.
+news	es	Nuevo: un mapa grande. Abre el mapa (Alt+M) y pulsa «+» bajo el botón que te localiza; «−» vuelve al pequeño.
+news	zh	新功能：大地图。打开地图（Alt+M），点击定位按钮下方的“+”放大，点击“−”恢复小地图。
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -27,15 +27,16 @@ patch	baf9b882eff1513960f1c8fe93ebe5ad3ca8da1209583bdf21ca55c711e9ac33	baf9b882e
 file	System/CommandName-e.txt	6528	174377e762559390431a65701d5ab29a102523e5ad704bb484c140fa7af96b93
 patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
 full	174377e762559390431a6570.gz
-file	System/NWindow.dll	1290260	893150406fdcc8a4334297e138bef1db7a6a8f109985cd662bc4ad012851c346
+file	System/NWindow.dll	1294356	1fb2b19084ca51a8f16e39f55ce82bfad5a997f4d624b7f80d9270debee678aa
 patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	full
 patch	298741f5b4f75105ebddb0a01202cd6e2816c68731aad171f94c4d377e2efb00	full
-patch	331194759de34a273c37b74242cb22b8fcc340884de7ca907bf89567a68bc3f1	331194759de3-893150406fdc.gz
-patch	64b6983da6bc4c27ed027fe4d66749a2de20ab0c8a66b9172af0895853f4ac1b	64b6983da6bc-893150406fdc.gz
+patch	331194759de34a273c37b74242cb22b8fcc340884de7ca907bf89567a68bc3f1	full
+patch	64b6983da6bc4c27ed027fe4d66749a2de20ab0c8a66b9172af0895853f4ac1b	full
 patch	730ea020559741ba6cf61f60f6d38e4b6568637f9a2c639ae746ca30e2aeb480	full
+patch	893150406fdcc8a4334297e138bef1db7a6a8f109985cd662bc4ad012851c346	full
 patch	9d81db13f8d446378f44c1889792e78d33b4a9e231d54de6a77dd9e9fee81335	full
 patch	cb8437737ef0afd997aaa0f11285bf9549c16ea2b619e8eeb3193a1a01d78deb	full
-full	893150406fdcc8a4334297e1.gz
+full	1fb2b19084ca51a8f16e39f5.gz
 file	System/etcitemgrp.txt	2817398	33576ac93bccf5eff032b7e901b3d9aed6a2fe30c781f76ad871a63a8dd382dc
 patch	9be44a9869f7fabc84aebf5fbc6588024078ee887f67c275dc38abbdd210b3ee	9be44a9869f7-33576ac93bcc.gz
 hdurl	https://github.com/antonzinkovskiy/l2fan-textures/releases/download/hd1/
