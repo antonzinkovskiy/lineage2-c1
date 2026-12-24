@@ -1,9 +1,9 @@
 L2Fan 1
 launcher	191488	36f027e5253acc0b6d377e8eb6bbd96605872e2dbe55c3c2b35b71f2bbe3bd19	L2Fan.exe
-news	uk	Сидячи тепер можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у вікні інвентаря, і сітка стане 6×10. Нові HD-текстури: кнопка «HD-текстури» внизу.
-news	en	You can now target monsters, NPCs and players while sitting. Big inventory: “+” in the inventory window gives a 6×10 grid. New HD textures: “HD textures” below.
-news	es	Ahora puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana, 6×10 casillas. Texturas HD nuevas: «Texturas HD» abajo.
-news	zh	现在坐下时也可以选中怪物、NPC和玩家。大背包：在背包窗口点击“+”，格子变为6×10。新的高清材质：点击下方的“高清材质”。
+news	uk	Гра більше не вилітає через брак пам’яті з HD-текстурами: клієнту доступно 4 ГБ замість 2. Сидячи можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у його вікні.
+news	en	The game no longer crashes for lack of memory with HD textures: the client can use 4 GB instead of 2. You can target monsters, NPCs and players while sitting. Big inventory: “+” in its window.
+news	es	El juego ya no se cierra por falta de memoria con las texturas HD: el cliente puede usar 4 GB en vez de 2. Puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana.
+news	zh	使用高清材质时，游戏不再因内存不足而崩溃：客户端可用内存从2 GB增加到4 GB。坐下时可以选中怪物、NPC和玩家。大背包：点击其窗口中的“+”。
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -29,6 +29,8 @@ patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
 full	174377e762559390431a6570.gz
 file	System/Engine.dll	7057428	bc73f3f259ea0b23a196f5e6190b690af3896242369131204bf4abd8ab073864
 patch	ea47cdc8997d679e124d9b55c97a8aac4def53066c6cfcd4f6381fa3c9722cce	ea47cdc8997d-bc73f3f259ea.gz
+file	System/L2.exe	225300	339faf29bfdc3bd414ad7830ae841eeeeab92c2f4acdf0fb611713a6eb2227ae
+patch	62189f593eb53682861cd1789241eea07eb18fa78c5dae9c7ea2b1229a9fc6fe	62189f593eb5-339faf29bfdc.gz
 file	System/NWindow.dll	1294356	424840152527c65a8034008fcfe87cec35f878b1fda4c0112cb41581ef95a862
 patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	full
 patch	1fb2b19084ca51a8f16e39f55ce82bfad5a997f4d624b7f80d9270debee678aa	1fb2b19084ca-424840152527.gz
