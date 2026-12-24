@@ -149,3 +149,5 @@ footer .votes{margin-top:18px}footer .votes a{display:inline-block}footer .votes
 .text thead th{color:var(--dim);font-weight:400;border-top:0}.text tbody th{font-weight:600;white-space:nowrap}
 .text .btn{margin-top:22px}.text code{font:600 1em/1 var(--body);color:var(--gold)}
 @media(max-width:1280px){.langs a{font-size:17px;padding:8px 12px 8px 0;margin-right:10px}}
+:lang(zh){--head:"Palatino Linotype","Noto Serif SC","Songti SC","Microsoft YaHei",serif;--body:Georgia,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.langs{flex-wrap:wrap}.langs a{white-space:nowrap}

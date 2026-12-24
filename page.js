@@ -6,6 +6,9 @@
   menu.addEventListener("click", e => e.target.closest("nav a") && toggle(false));
   addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { toggle(false); burger.focus(); } });
 
+  // The language picked by hand stays; index.html reads it.
+  $$(".langs a").forEach(a => a.addEventListener("click", () => { try { localStorage.pickedLang = a.lang } catch {} }));
+
   const links = $$(".rail a, .menu nav a");
   const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && links.forEach(a => a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))), { rootMargin: "-50% 0px -49% 0px" });
   $$("main section").forEach(s => spy.observe(s));
