@@ -6,6 +6,6 @@ window.SITE = {
   torrentZip: "/Lineage2-C1-client.torrent",  // архів клієнта торентом (scripts/make-torrent.py); null ховає посилання
   launcher: "/update/L2Fan.exe",  // лаунчер, який оновлює клієнт (scripts/make-update.py); null ховає кнопку
   clientSize: 2.15,   // розмір архіву в гігабайтах
-  rates: "x4",        // рядок на головному екрані; числа в розділі «Рейти» лежать в index.html
+  rates: "x3",        // рядок на головному екрані; числа в розділі «Рейти» лежать в index.html
   links: { telegram: null, discord: "https://discord.gg/Kc6HYQgzNr", instagram: null, facebook: null }  // null ховає кнопку
 };
