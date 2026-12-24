@@ -1,9 +1,9 @@
 L2Fan 1
 launcher	191488	36f027e5253acc0b6d377e8eb6bbd96605872e2dbe55c3c2b35b71f2bbe3bd19	L2Fan.exe
-news	uk	Великий інвентар: натисніть «+» у вікні інвентаря, і сітка стане 6×10, «−» поверне 6×4. Також нові HD-текстури: відкрийте «HD-текстури» внизу й виберіть потрібне.
-news	en	Big inventory: press “+” in the inventory window for a 6×10 grid, “−” brings back 6×4. Also new HD textures: open “HD textures” below and choose what you need.
-news	es	Inventario grande: pulsa «+» en la ventana del inventario para ver 6×10 casillas, «−» vuelve a 6×4. También hay texturas HD nuevas: abre «Texturas HD» abajo y elige.
-news	zh	大背包：在背包窗口点击“+”，格子变为6×10，点击“−”恢复6×4。另有新的高清材质：点击下方的“高清材质”即可选择。
+news	uk	Сидячи тепер можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у вікні інвентаря, і сітка стане 6×10. Нові HD-текстури: кнопка «HD-текстури» внизу.
+news	en	You can now target monsters, NPCs and players while sitting. Big inventory: “+” in the inventory window gives a 6×10 grid. New HD textures: “HD textures” below.
+news	es	Ahora puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana, 6×10 casillas. Texturas HD nuevas: «Texturas HD» abajo.
+news	zh	现在坐下时也可以选中怪物、NPC和玩家。大背包：在背包窗口点击“+”，格子变为6×10。新的高清材质：点击下方的“高清材质”。
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -27,6 +27,8 @@ patch	baf9b882eff1513960f1c8fe93ebe5ad3ca8da1209583bdf21ca55c711e9ac33	baf9b882e
 file	System/CommandName-e.txt	6528	174377e762559390431a65701d5ab29a102523e5ad704bb484c140fa7af96b93
 patch	a59a69154c9b7f5a148a016fb28e2d5e853ed45c9f5c2001c7e2ea2c4cc4d553	full
 full	174377e762559390431a6570.gz
+file	System/Engine.dll	7057428	bc73f3f259ea0b23a196f5e6190b690af3896242369131204bf4abd8ab073864
+patch	ea47cdc8997d679e124d9b55c97a8aac4def53066c6cfcd4f6381fa3c9722cce	ea47cdc8997d-bc73f3f259ea.gz
 file	System/NWindow.dll	1294356	424840152527c65a8034008fcfe87cec35f878b1fda4c0112cb41581ef95a862
 patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	full
 patch	1fb2b19084ca51a8f16e39f55ce82bfad5a997f4d624b7f80d9270debee678aa	1fb2b19084ca-424840152527.gz
