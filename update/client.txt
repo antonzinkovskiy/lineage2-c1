@@ -1,5 +1,5 @@
 L2Fan 1
-launcher	194048	6061a558074f8f2d763bde510379f55a52544ec749397485ac62939f183063bf	L2Fan.exe
+launcher	194560	7dd14c3133eb9e26d31bd1b4a5a5d711fc5508f3e655b69adecb76b69a45126d	L2Fan.exe
 news	uk	Видно, коли моба скуто корінням (Dryad Root), приспано (Sleep) чи паралізовано (Anchor). Гра більше не вилітає через брак пам’яті з HD-текстурами: клієнту доступно 4 ГБ замість 2. Сидячи можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у його вікні.
 news	en	You can see when a monster is held by roots (Dryad Root), asleep (Sleep) or paralysed (Anchor). The game no longer crashes for lack of memory with HD textures: the client can use 4 GB instead of 2. You can target monsters, NPCs and players while sitting. Big inventory: “+” in its window.
 news	es	Se ve cuando un monstruo está atrapado por raíces (Dryad Root), dormido (Sleep) o paralizado (Anchor). El juego ya no se cierra por falta de memoria con las texturas HD: el cliente puede usar 4 GB en vez de 2. Puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana.
