@@ -134,7 +134,7 @@ footer img{width:170px;margin:0 auto 16px}
 .ask summary:hover h3{color:var(--bone)}
 .ask p{max-width:42em;padding:0 44px 26px 6px;color:#ecd8c4}
 .more{margin-top:34px;text-align:center}.more a,.text a:not(.btn){color:var(--gold);text-decoration:underline;text-underline-offset:4px}.more a:hover,.text a:not(.btn):hover{color:var(--bone)}
-footer .votes{margin-top:18px}footer .votes a{display:inline-block}footer .votes img{width:auto;margin:0}footer nav{margin-bottom:14px}footer nav a{display:inline-block;padding:6px 12px;color:var(--gold)}footer nav a:hover{color:var(--bone)}
+footer .votes{margin-top:18px}footer .votes a{display:inline-block;vertical-align:middle;margin:4px 6px}footer .votes img{width:auto;height:48px;margin:0}footer nav{margin-bottom:14px}footer nav a{display:inline-block;padding:6px 12px;color:var(--gold)}footer nav a:hover{color:var(--bone)}
 
 .text{--pic:url(img/hall-b.webp);--veil:linear-gradient(rgba(13,7,4,.8),rgba(13,7,4,.9))}
 .text>:not(canvas){max-width:860px;margin-inline:auto}
