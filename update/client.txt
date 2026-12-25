@@ -1,9 +1,9 @@
 L2Fan 1
 launcher	194560	7dd14c3133eb9e26d31bd1b4a5a5d711fc5508f3e655b69adecb76b69a45126d	L2Fan.exe
-news	uk	Видно, коли моба скуто корінням (Dryad Root), приспано (Sleep) чи паралізовано (Anchor). Гра більше не вилітає через брак пам’яті з HD-текстурами: клієнту доступно 4 ГБ замість 2. Сидячи можна брати в ціль мобів, NPC та гравців. Великий інвентар: «+» у його вікні.
-news	en	You can see when a monster is held by roots (Dryad Root), asleep (Sleep) or paralysed (Anchor). The game no longer crashes for lack of memory with HD textures: the client can use 4 GB instead of 2. You can target monsters, NPCs and players while sitting. Big inventory: “+” in its window.
-news	es	Se ve cuando un monstruo está atrapado por raíces (Dryad Root), dormido (Sleep) o paralizado (Anchor). El juego ya no se cierra por falta de memoria con las texturas HD: el cliente puede usar 4 GB en vez de 2. Puedes seleccionar monstruos, NPC y jugadores estando sentado. Inventario grande: «+» en su ventana.
-news	zh	现在可以看到怪物被缠绕（Dryad Root）、睡眠（Sleep）或麻痹（Anchor）的效果。使用高清材质时，游戏不再因内存不足而崩溃：客户端可用内存从2 GB增加到4 GB。坐下时可以选中怪物、NPC和玩家。大背包：点击其窗口中的“+”。
+news	uk	Монстри тепер показують свої навички: видно Power Shot лучників Ol Mahum Ranger, а також атаки, отруєння та лікування ще в багатьох монстрів. Видно, коли моба скуто корінням (Dryad Root), приспано (Sleep) чи паралізовано (Anchor). Великий інвентар: «+» у його вікні. Видно, як летить стріла лучника. Вікно з дропом і вікно .menu більше не закривають одне одного: вони відкриваються окремо й пам’ятають своє місце.
+news	en	Monsters now show their skills: you can see the Power Shot of Ol Mahum Ranger archers, and the attacks, poisons and heals of many other monsters. You can see when a monster is held by roots (Dryad Root), asleep (Sleep) or paralysed (Anchor). Big inventory: “+” in its window. The archer’s arrow now flies. The drop window and the .menu window no longer replace each other: they open separately and remember their place.
+news	es	Los monstruos ahora muestran sus habilidades: se ve el Power Shot de los arqueros Ol Mahum Ranger y los ataques, venenos y curaciones de muchos otros. Se ve cuando un monstruo está atrapado por raíces (Dryad Root), dormido (Sleep) o paralizado (Anchor). Inventario grande: «+» en su ventana. La flecha del arquero ahora se ve volar. La ventana de botín y la de .menu ya no se sustituyen: se abren por separado y recuerdan su lugar.
+news	zh	怪物现在会显示技能动作：可以看到Ol Mahum Ranger弓箭手的Power Shot，以及许多其他怪物的攻击、中毒和治疗技能。可以看到怪物被缠绕（Dryad Root）、睡眠（Sleep）或麻痹（Anchor）的效果。大背包：点击其窗口中的“+”。弓箭手射出的箭现在可以看到。掉落窗口和.menu窗口不再互相替换：它们分别打开，并记住自己的位置。
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
@@ -32,19 +32,23 @@ patch	ea47cdc8997d679e124d9b55c97a8aac4def53066c6cfcd4f6381fa3c9722cce	ea47cdc89
 patch	bc73f3f259ea0b23a196f5e6190b690af3896242369131204bf4abd8ab073864	bc73f3f259ea-faf6f13e0b16.gz
 file	System/L2.exe	225300	339faf29bfdc3bd414ad7830ae841eeeeab92c2f4acdf0fb611713a6eb2227ae
 patch	62189f593eb53682861cd1789241eea07eb18fa78c5dae9c7ea2b1229a9fc6fe	62189f593eb5-339faf29bfdc.gz
-file	System/NWindow.dll	1294356	424840152527c65a8034008fcfe87cec35f878b1fda4c0112cb41581ef95a862
+file	System/NWindow.dll	1294356	c9d5ccf7e84a12e496d00f7f5aa0d4a9d8032db53ea89ce1efd6e9a25ab0950e
 patch	903beae9054d4589bea8f53be0806a6f4e51f823217637d1d0ae0f6ee581a008	full
-patch	1fb2b19084ca51a8f16e39f55ce82bfad5a997f4d624b7f80d9270debee678aa	1fb2b19084ca-424840152527.gz
+patch	1fb2b19084ca51a8f16e39f55ce82bfad5a997f4d624b7f80d9270debee678aa	1fb2b19084ca-c9d5ccf7e84a.gz
 patch	298741f5b4f75105ebddb0a01202cd6e2816c68731aad171f94c4d377e2efb00	full
 patch	331194759de34a273c37b74242cb22b8fcc340884de7ca907bf89567a68bc3f1	full
+patch	424840152527c65a8034008fcfe87cec35f878b1fda4c0112cb41581ef95a862	424840152527-c9d5ccf7e84a.gz
 patch	64b6983da6bc4c27ed027fe4d66749a2de20ab0c8a66b9172af0895853f4ac1b	full
 patch	730ea020559741ba6cf61f60f6d38e4b6568637f9a2c639ae746ca30e2aeb480	full
 patch	893150406fdcc8a4334297e138bef1db7a6a8f109985cd662bc4ad012851c346	full
 patch	9d81db13f8d446378f44c1889792e78d33b4a9e231d54de6a77dd9e9fee81335	full
 patch	cb8437737ef0afd997aaa0f11285bf9549c16ea2b619e8eeb3193a1a01d78deb	full
-full	424840152527c65a8034008f.gz
+full	c9d5ccf7e84a12e496d00f7f.gz
 file	System/etcitemgrp.txt	2817398	33576ac93bccf5eff032b7e901b3d9aed6a2fe30c781f76ad871a63a8dd382dc
 patch	9be44a9869f7fabc84aebf5fbc6588024078ee887f67c275dc38abbdd210b3ee	9be44a9869f7-33576ac93bcc.gz
+file	System/mobskillanimgrp.txt	180414	bad153f5ab15a290df9fde29f1ada0eda84178059db6e7ed4a906c8865c1869f
+patch	b99cf2c88ba6b6ce21a36781cbe56088d3dac276a4a59b1e8d8fc9cf1c1bb5e9	full
+full	bad153f5ab15a290df9fde29.gz
 hdurl	https://github.com/antonzinkovskiy/l2fan-textures/releases/download/hd1/
 hdgroup	places	75	Talking Island, Elmore	Talking Island, Elmore	Talking Island, Elmore	Talking Island, Elmore
 hd	Textures/field_deco_T.utx	53458590	597d91528f4fb3dd41bf11aa47f9e80acf1abf7527e407821cc82794fcb66184
