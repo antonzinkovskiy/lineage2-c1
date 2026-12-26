@@ -72,5 +72,52 @@
 [hidden]{display:none!important}
 @media(max-width:700px){.db .far{display:none}.db .find input{font-size:18px;padding-inline:14px}.quests .cap,.quests summary{grid-template-columns:1fr 54px;gap:4px 12px}.quests summary span:last-child{grid-column:1/-1;font-size:15px;color:var(--dim)}.quests .cap span:last-child{display:none}.quests dl{grid-template-columns:1fr;gap:2px}.quests dd{margin-bottom:10px}.db td,.db th{padding-right:10px}.db .num{padding-right:12px}.db #hits a{padding-inline:14px}}
 /* Classes and skills */
-.skills td:nth-child(2){min-width:240px;max-width:34em}
-.db .skills td,.db .skills th{vertical-align:top}
+.ico{--s:32px;flex:none;display:inline-block;width:var(--s);height:var(--s);background:url(skills.webp) calc(var(--n)*var(--s)*-1) 0/auto var(--s);border-radius:3px;box-shadow:0 0 0 1px rgba(255,214,170,.35)}
+h1 .ico{--s:48px;margin-right:16px;vertical-align:-8px}
+.sort th .ico{margin-right:12px;vertical-align:middle}
+.race{--race:#e0a45c}.elf{--race:#7fb6d9}.dark-elf{--race:#b094dc}.orc{--race:#a3bd5b}.dwarf{--race:#dd8463}
+.db section{overflow:visible;padding:0;background:none;border:0;scroll-margin-top:130px}.db section::before,.db section::after{content:none}
+.db .race>h2{margin:44px 0 14px;color:var(--race)}
+.jump{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:22px 0}
+.jump span{margin-right:8px;color:var(--dim)}
+.db .jump a,.db .tree a,.db .way a{color:var(--bone);text-decoration:none;border-radius:4px;background:rgba(44,26,16,.6)}
+.jump a{min-width:42px;padding:7px 11px;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.db .jump a:hover{color:var(--gold);background:var(--wood)}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;color:var(--dim)}
+.db .tree,.db .tree ul{list-style:none;margin:0;padding:0}.db .tree{margin-bottom:26px}
+.tree li{position:relative;margin:0}
+.tree a,.way a{display:flex;align-items:center;gap:12px;padding:7px 14px 7px 8px;line-height:1.2;border:1px solid transparent}
+.db .tree a:hover,.db .way a:hover{color:var(--bone);background:var(--wood);border-color:var(--race)}
+@media(min-width:701px){
+.tree>li,.tree>li>ul>li{display:grid;align-items:center;gap:56px}
+.tree>li{grid-template-columns:calc((100% - 112px)/3) 1fr}.tree>li>ul>li{grid-template-columns:calc((100% - 56px)/2) 1fr}
+.tree ul>li{padding:4px 0}
+.tree ul>li::before,.tree ul::before{content:"";position:absolute;background:var(--race);opacity:.65}
+.tree ul{position:relative}
+.tree ul>li::before{left:-28px;top:50%;width:28px;height:1px}
+.tree ul::before{left:-56px;top:50%;width:28px;height:1px}
+.tree ul>li::after{content:"";position:absolute;left:-28px;top:0;bottom:0;width:1px;background:var(--race);opacity:.65}
+.tree ul>li:first-child::after{top:50%}.tree ul>li:last-child::after{bottom:50%}
+}
+.way{display:flex;flex-wrap:wrap;align-items:center;gap:10px 34px;margin:26px 0}
+.way span{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.way span+span::before{content:"";position:absolute;left:-26px;top:50%;width:18px;height:1px;background:var(--race)}
+.db .way [aria-current]{border-color:var(--race);background:var(--wood)}
+.sift .tick input{width:20px;height:20px;margin:0 8px 0 0;vertical-align:-4px;accent-color:var(--ember)}
+.learn .jump{position:sticky;z-index:4;top:var(--bar);margin:18px -4px 0;padding:10px 4px;background:var(--ink)}
+.learn section{margin-top:34px;scroll-margin-top:150px}
+.db .learn h2{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px;padding-bottom:8px;font-size:30px;border-bottom:1px solid var(--race)}
+.learn h2 small{font:400 16px var(--body);color:var(--dim);font-variant-numeric:lining-nums}
+.db .learn ul{list-style:none;margin:0;padding:0}
+.db .learn li{display:grid;grid-template-columns:32px 1fr 190px;gap:4px 16px;margin:0;padding:12px 0;border-bottom:1px solid rgba(255,186,112,.14)}
+.db .learn h3{margin:0;font:600 18px/1.3 var(--body);color:var(--bone)}.learn h3 a{color:inherit}.learn h3 span{margin-left:4px;color:var(--gold);font-variant-numeric:lining-nums}
+.db .learn p{margin:3px 0 0;max-width:38em;font-size:16px;line-height:1.45;font-variant-numeric:lining-nums}.learn p b{font-weight:600;color:var(--gold)}.db .learn .book{color:var(--dim)}
+.cost{display:flex;flex-direction:column;align-items:flex-end;font-size:15px;line-height:1.45;text-align:right;color:var(--dim);font-variant-numeric:lining-nums tabular-nums}.cost b{font-weight:400;color:var(--bone)}
+@media(max-width:700px){
+.stage{display:none}
+.db .tree ul{margin:6px 0 0 23px;padding-left:18px;border-left:1px solid var(--race)}.tree li+li{margin-top:6px}
+.learn .jump{flex-wrap:nowrap;overflow-x:auto}.learn .jump a{flex:none}
+.db .learn li{grid-template-columns:32px 1fr}.cost{grid-column:2;flex-flow:wrap;gap:2px 14px}
+.way{gap:8px}.db .way span+span::before{content:none}
+h1 .ico{--s:32px;margin-right:12px;vertical-align:-3px}
+}
