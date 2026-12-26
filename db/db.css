@@ -39,6 +39,7 @@
 .db .quests h2{margin:0;font:400 18px/1.4 var(--body);text-decoration:underline;text-underline-offset:4px}.quests summary:hover h2,.quests [open] h2{color:var(--bone)}
 .quests summary span{color:#ecd8c4}
 .quests details>p{max-width:44em;padding-top:4px}
+.db .quests h3{margin:20px 0 10px;font-size:20px}.quests ol{max-width:46em;margin:0 0 26px;padding-left:28px;color:#ecd8c4}.quests ol li{margin:0 0 9px;padding-left:6px}.quests ol li::marker{color:var(--gold)}.quests ol b{font-weight:600;color:var(--bone)}
 .quests dl{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;margin:0 0 24px}.quests dt{color:var(--dim)}.quests dd{margin:0;color:#ecd8c4}
 /* World map */
 .world{position:relative;height:min(660px,76vh);margin:26px 0 10px;overflow:hidden;background:#cfc9bb;border:1px solid var(--line);border-radius:4px}

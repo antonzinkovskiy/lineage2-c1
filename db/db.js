@@ -56,7 +56,7 @@
       $("output", sift).textContent = n ? (n < rows.length ? `Showing ${n} of ${rows.length}` : "") : "Nothing matches. Loosen the filter.";
     };
     sift.addEventListener("input", run); sift.addEventListener("submit", e => e.preventDefault()); run();
-    if (quests) { const open = () => { const q = location.hash && document.getElementById(location.hash.slice(1)); if (q && q.matches("details")) { q.hidden = false; q.open = true; q.scrollIntoView({ behavior: "instant" }); } }; addEventListener("hashchange", open); open(); }
+    if (quests) { const open = () => { const q = location.hash && document.getElementById(location.hash.slice(1)); if (q && q.matches("details")) { q.hidden = false; q.open = true; q.scrollIntoView({ behavior: "instant" }); } }; addEventListener("hashchange", open); open(); addEventListener("load", () => requestAnimationFrame(open)); document.fonts?.ready.then(open); }
   }
 
   // ---- the map of the locations: the filter below works on it too
