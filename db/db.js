@@ -16,7 +16,9 @@
     ...Object.entries(d.m).map(([i, m]) => ({ n: m.n, u: "/db/monsters/?id=" + i, t: `monster, level ${m.l}` })),
     ...Object.entries(d.i).map(([i, t]) => ({ n: t.n, u: "/db/items/?id=" + i, t: t.k.toLowerCase() + (t.c ? ", " + t.c : "") })),
     ...Object.entries(d.q).map(([i, q]) => ({ n: q[0], u: "/db/quests/#q" + i, t: "quest" + (q[1] ? `, level ${q[1]}` : "") })),
-    ...Object.entries(d.l).map(([i, l]) => ({ n: l[0], u: "/db/locations/#" + i, t: "location" + (l[1] ? `, level ${l[1]}–${l[2]}` : "") }))].map(x => ({ ...x, k: plain(x.n) }));
+    ...Object.entries(d.l).map(([i, l]) => ({ n: l[0], u: "/db/locations/#" + i, t: "location" + (l[1] ? `, level ${l[1]}–${l[2]}` : "") })),
+    ...Object.entries(d.c).map(([i, c]) => ({ n: c[0], u: "/db/classes/#" + i, t: "class, " + c[1] })),
+    ...Object.entries(d.s).map(([i, s]) => ({ n: s[0], u: "/db/skills/?id=" + i, t: s[1].toLowerCase() + " skill" }))].map(x => ({ ...x, k: plain(x.n) }));
   async function search() {
     const q = plain(box.value); if (q.length < 2) { if (/[^\x00-\x7f]/.test(box.value)) return show("Type the English name, as in the game."); return close(); }
     let list; try { list = all(await data()); } catch { return show("The database did not load. Refresh the page."); }
@@ -78,13 +80,15 @@
 
   // ---- one monster or item
   const card = $(".card"), id = new URLSearchParams(location.search).get("id");
-  if (card && id) data().then(d => {
-    const kind = card.dataset.kind, x = d[kind][id];
-    const back = `<a class="back" href="./">${kind === "m" ? "All monsters" : "All items"}</a>`;
+  if (card && id) data().then(async d => {
+    const kind = card.dataset.kind;
+    if (kind === "s") d = { ...d, s: await fetch("/db/skills.json?v=" + ver).then(r => { if (!r.ok) throw r.status; return r.json(); }) };
+    const x = d[kind][id];
+    const back = `<a class="back" href="./">${{ m: "All monsters", i: "All items", s: "All skills" }[kind]}</a>`;
     if (!x) { card.innerHTML = back + "<h1>There is no such entry</h1><p>Try the search at the top of the page.</p>"; return; }
-    document.title = x.n + (kind === "m" ? `, level ${x.l}: drop and spoil` : ": where to get") + " | Lineage 2 C1, L2Fan";
+    document.title = x.n + { m: `, level ${x.l}: drop and spoil`, i: ": where to get", s: ": levels, MP, classes" }[kind] + " | Lineage 2 C1, L2Fan";
     $("link[rel=canonical]").href = "https://l2fan.pp.ua" + location.pathname + "?id=" + id;
-    card.innerHTML = back + (kind === "m" ? monster(d, x) : item(d, x, id)); $$(".sort", card).forEach(sortable);
+    card.innerHTML = back + (kind === "m" ? monster(d, x) : kind === "s" ? skill(d, x) : item(d, x, id)); $$(".sort", card).forEach(sortable);
     const world = $(".world", card);
     if (world) {
       const slug = s => Object.keys(d.l).find(k => d.l[k][0] === s);
@@ -109,6 +113,17 @@
       + `<h2>Drop</h2>${goods(m.d)}<h2>Spoil</h2>${goods(m.o)}<h2>Where it lives</h2>`
       + (m.p.length ? '<div class="world"></div>' + table(["Place", "#How many", "#Coordinates"], m.p.slice(0, 12).map(p => `<tr><th scope="row">${spot(p)}</th><td class="num">${p[2]}</td><td class="num">${p[3] ? p[3] + ", " + p[4] : ""}</td></tr>`)) + "<p>The <code>/loc</code> command shows your own coordinates in the game.</p>" : "<p>Appears only during a quest.</p>")
       + (m.q ? `<h2>Needed for quests</h2>${quests(d, m.q)}` : "");
+  }
+
+  function skill(d, s) {
+    const rows = Object.entries(s.l), one = k => new Set(rows.map(([, r]) => r[k])).size === 1, last = rows[rows.length - 1][1], sec = v => v ? time(v) : null;
+    // What does not change from level to level stands above, the rest in the table.
+    const cols = [[1, "MP", num], [2, "HP", num], [3, "Cast time", time], [4, "Reuse", time], [5, "Range", num], [6, "Lasts", time]].filter(c => rows.some(([, r]) => r[c[0]])), loose = cols.filter(c => !one(c[0]));
+    const same = one(0);
+    return `<h1>${esc(s.n)}</h1><p class="sub">${s.k} skill</p><p>${esc(last[0])}</p>` + (same ? "" : `<p>This is the text for level ${rows[rows.length - 1][0]}.</p>`)
+      + facts(cols.filter(c => one(c[0])).map(c => [c[1], c[2](last[c[0]])]))
+      + "<h2>Who learns it</h2>" + table(["Class", "#Skill level", "#Your level", "#SP", "~Book"], s.c.flatMap(([k, l]) => l.map(g => `<tr><th scope="row"><a href="/db/classes/#${k}">${esc(d.c[k][0])}</a></th><td class="num">${g[0] === g[1] ? g[0] : g[0] + "–" + g[1]}</td><td class="num">${g[2]}</td><td class="num">${num(g[3])}</td><td class="far">${g[4].map(b => d.i[b] ? a("items", b, d.i[b].n) : esc(b)).join(", ")}</td></tr>`)), "sort")
+      + (rows.length > 1 && (loose.length || !same) ? "<h2>Levels</h2>" + table(["Level", ...same ? [] : ["Effect"], ...loose.map(c => "#" + c[1])], rows.map(([l, r]) => `<tr><th scope="row">${l}</th>${same ? "" : `<td>${esc(r[0])}</td>`}${loose.map(c => `<td class="num">${r[c[0]] ? c[2](r[c[0]]) : "–"}</td>`).join("")}</tr>`)) : "");
   }
 
   function item(d, t, id) {

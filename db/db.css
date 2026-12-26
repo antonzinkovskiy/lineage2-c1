@@ -71,3 +71,6 @@
 @media(max-width:700px){.world{height:66vh}.world aside{left:0;right:0;bottom:0;top:auto;width:auto;max-height:56%;border-width:1px 0 0;border-radius:0}.loc input{display:block;margin:8px 0 0}}
 [hidden]{display:none!important}
 @media(max-width:700px){.db .far{display:none}.db .find input{font-size:18px;padding-inline:14px}.quests .cap,.quests summary{grid-template-columns:1fr 54px;gap:4px 12px}.quests summary span:last-child{grid-column:1/-1;font-size:15px;color:var(--dim)}.quests .cap span:last-child{display:none}.quests dl{grid-template-columns:1fr;gap:2px}.quests dd{margin-bottom:10px}.db td,.db th{padding-right:10px}.db .num{padding-right:12px}.db #hits a{padding-inline:14px}}
+/* Classes and skills */
+.skills td:nth-child(2){min-width:240px;max-width:34em}
+.db .skills td,.db .skills th{vertical-align:top}
