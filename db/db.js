@@ -17,7 +17,7 @@
     ...Object.entries(d.i).map(([i, t]) => ({ n: t.n, u: "/db/items/?id=" + i, t: t.k.toLowerCase() + (t.c ? ", " + t.c : "") })),
     ...Object.entries(d.q).map(([i, q]) => ({ n: q[0], u: "/db/quests/#q" + i, t: "quest" + (q[1] ? `, level ${q[1]}` : "") })),
     ...Object.entries(d.l).map(([i, l]) => ({ n: l[0], u: "/db/locations/#" + i, t: "location" + (l[1] ? `, level ${l[1]}–${l[2]}` : "") })),
-    ...Object.entries(d.c).map(([i, c]) => ({ n: c[0], u: "/db/classes/?id=" + i, t: "class, " + c[1] })),
+    ...Object.entries(d.c).map(([i, c]) => ({ n: c[0], u: "/db/classes/" + i, t: "class, " + c[1] })),
     ...Object.entries(d.s).map(([i, s]) => ({ n: s[0], u: "/db/skills/?id=" + i, t: s[1].toLowerCase() + " skill" }))].map(x => ({ ...x, k: plain(x.n) }));
   async function search() {
     const q = plain(box.value); if (q.length < 2) { if (/[^\x00-\x7f]/.test(box.value)) return show("Type the English name, as in the game."); return close(); }
@@ -48,7 +48,7 @@
       };
     });
   }
-  const sift = $(".sift"); let filtered;
+  const sift = $(".list .sift, .db > .sift"); let filtered;
   if (sift) {
     const rows = $$(".list tbody tr, .quests details"), quests = !!$(".quests"), f = sift.elements;
     const run = () => {
@@ -80,17 +80,18 @@
 
   // ---- one monster or item
   const card = $(".card"), id = new URLSearchParams(location.search).get("id");
-  // Links to a class from before 27 Dec 2026 end with #name.
-  if (card?.dataset.kind === "c" && !id && location.hash) data().then(d => { const k = location.hash.slice(1); if (d.c[k]) location.replace("?id=" + k); });
-  if (card && id) data().then(async d => {
+  // The page of a class is ready in the html. Older links to it end with ?id=name or #name.
+  if (card?.dataset.id) { document.documentElement.classList.remove("one"); learn(card.dataset.id); }
+  else if (location.pathname === "/db/classes/") data().then(d => { const k = id || location.hash.slice(1); if (d.c[k]) location.replace("/db/classes/" + k); });
+  if (card && id && card.dataset.kind !== "c") data().then(async d => {
     const kind = card.dataset.kind;
-    if (kind === "s" || kind === "c") d = { ...d, [kind === "s" ? "s" : "k"]: await fetch("/db/skills.json?v=" + ver).then(r => { if (!r.ok) throw r.status; return r.json(); }) };
+    if (kind === "s") d = { ...d, s: await fetch("/db/skills.json?v=" + ver).then(r => { if (!r.ok) throw r.status; return r.json(); }) };
     const x = d[kind][id];
-    const back = `<a class="back" href="./">${{ m: "All monsters", i: "All items", s: "All skills", c: "All classes" }[kind]}</a>`;
-    if (!x) { card.innerHTML = back + "<h1>There is no such entry</h1><p>Try the search at the top of the page.</p>"; return; }
-    document.title = (x.n || x[0]) + { m: `, level ${x.l}: drop and spoil`, i: ": where to get", s: ": levels, MP, classes", c: ": skills by level" }[kind] + " | Lineage 2 C1, L2Fan";
-    $("link[rel=canonical]").href = "https://l2fan.pp.ua" + location.pathname + "?id=" + id;
-    card.innerHTML = back + (kind === "m" ? monster(d, x) : kind === "s" ? skill(d, x) : kind === "c" ? profession(d, id) : item(d, x, id)); $$(".sort", card).forEach(sortable); if (kind === "c") learn(d, id);
+    const back = `<a class="back" href="./">${{ m: "All monsters", i: "All items", s: "All skills" }[kind]}</a>`;
+    if (!x) { document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">'); card.innerHTML = back + "<h1>There is no such entry</h1><p>Try the search at the top of the page.</p>"; return; }
+    document.title = x.n + { m: `, level ${x.l}: drop and spoil`, i: ": where to get", s: ": levels, MP, classes" }[kind] + " | Lineage 2 C1, L2Fan";
+    $("meta[name=description]").content = (kind === "m" ? `${x.n}, level ${x.l} monster of Lineage 2 C1: ${x.d.length} items in drop, ${x.o.length} in spoil, HP, EXP and where it lives. ` : kind === "s" ? `${x.n}, ${x.k.toLowerCase()} skill of Lineage 2 C1: effect, MP and SP on every level and who learns it. ` : `${x.n} in Lineage 2 C1: who drops it, where to buy it and how to craft it. `) + "Rates x3 of L2Fan.";
+    card.innerHTML = back + (kind === "m" ? monster(d, x) : kind === "s" ? skill(d, x) : item(d, x, id)); $$(".sort", card).forEach(sortable);
     const world = $(".world", card);
     if (world) {
       const slug = s => Object.keys(d.l).find(k => d.l[k][0] === s);
@@ -117,20 +118,13 @@
       + (m.q ? `<h2>Needed for quests</h2>${quests(d, m.q)}` : "");
   }
 
-  // The tree of a class: from the start to it and what it can become.
   const icon = n => `<i class="ico" style="--n:${n}"></i>`, line = (d, id) => id ? [...line(d, d.c[id][3]), id] : [];
-  function profession(d, id) {
-    const [name, race, stage, , next, pic, text, base, quests] = d.c[id], node = k => `<a href="?id=${k}"${k === id ? ' aria-current="page"' : ""}>${icon(d.c[k][5])}${esc(d.c[k][0])}</a>`;
-    return `<div class="race ${slug(race)}"><h1>${icon(pic)}${esc(name)}</h1><p class="sub">${race}, ${["starting class", "first class change at level 20", "second class change at level 40"][stage]}</p><p>${esc(text)}</p>`
-      + `<nav class="way" aria-label="Class path">${line(d, id).map(k => `<span>${node(k)}</span>`).join("")}${next.length ? `<span>${next.map(node).join("")}</span>` : ""}</nav>`
-      + facts(Object.entries(base)) + (quests.length ? `<p>Class change: ${quests.map(q => `<a href="/db/quests/#q${q}">${esc(d.q[q][0])}</a>`).join(", ")}</p>` : "")
-      + `<form class="sift"><label>Show <select name="g"><option value="">all skills</option><option value="Active">active</option><option value="Toggle">toggle</option><option value="Passive">passive</option></select></label>${stage ? `<label class="tick"><input type="checkbox" name="all"> with the skills of ${line(d, id).slice(0, -1).map(k => esc(d.c[k][0])).join(" and ")}</label>` : ""}</form><div class="learn"></div></div>`;
-  }
   // Several levels of a skill learned at once are one row; numbers that differ stand side by side: Power 615 / 654 / 694.
   const beside = l => { const p = l.map(t => t.split(/(\d+(?:\.\d+)?)/)); return p.every(x => x.length === p[0].length && x.every((v, i) => i % 2 || v === p[0][i])) ? p[0].map((v, i) => i % 2 && new Set(p.map(x => x[i])).size > 1 ? `<b>${p.map(x => x[i]).join(" / ")}</b>` : esc(v)).join("") : esc(l[l.length - 1]); };
-  function learn(d, id) {
-    const form = $(".sift", card).elements, out = $(".learn", card);
-    const run = () => {
+  function learn(id) {
+    const form = $(".sift", card).elements, out = $(".learn", card); let d;
+    const run = async () => {
+      d ||= { ...await data(), k: await fetch("/db/skills.json?v=" + ver).then(r => r.json()) };
       const from = form.all?.checked ? line(d, id) : [id], by = {};
       Object.entries(d.k).forEach(([i, s]) => { if (!form.g.value || s.k === form.g.value) s.c.forEach(([k, l]) => { if (from.includes(k)) l.forEach(g => (by[g[2]] ||= []).push([i, s, g])); }); });
       const levels = Object.keys(by).map(Number).sort((x, y) => x - y);
@@ -140,8 +134,8 @@
           const rows = Object.entries(s.l).filter(([n]) => +n >= g[0] && +n <= g[1]).map(x => x[1]), cost = (c, name) => rows.some(r => r[c]) ? `<span><b>${[...new Set(rows.map(r => r[c]))].join(" / ")}</b> ${name}</span>` : "";
           return `<li>${icon(s.p)}<div><h3><a href="/db/skills/?id=${i}">${esc(s.n)}</a> <span>${g[0] === g[1] ? g[0] : g[0] + "–" + g[1]}</span></h3><p>${beside(rows.map(r => r[0]))}</p>${g[4].length ? `<p class="book">Needs ${g[4].map(b => d.i[b] ? a("items", b, d.i[b].n) : esc(b)).join(", ")}</p>` : ""}</div><div class="cost"><span>${s.k}</span>${cost(1, "MP")}${cost(2, "HP")}<span>${g[3] ? `<b>${num(g[3])}</b> SP` : "no SP"}</span></div></li>`; }).join("")}</ul></section>`; }).join("") : "<p>This class learns no skills of this type.</p>";
     };
-    $(".sift", card).addEventListener("input", run); $(".sift", card).addEventListener("submit", e => e.preventDefault()); run();
-    if (/^#level-/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    $(".sift", card).addEventListener("input", run); $(".sift", card).addEventListener("submit", e => e.preventDefault());
+    if (form.g.value || form.all?.checked) run();
   }
 
   function skill(d, s) {
@@ -151,7 +145,7 @@
     const same = one(0);
     return `<h1>${icon(s.p)}${esc(s.n)}</h1><p class="sub">${s.k} skill</p><p>${esc(last[0])}</p>` + (same ? "" : `<p>This is the text for level ${rows[rows.length - 1][0]}.</p>`)
       + facts(cols.filter(c => one(c[0])).map(c => [c[1], c[2](last[c[0]])]))
-      + "<h2>Who learns it</h2>" + table(["Class", "#Skill level", "#Your level", "#SP", "~Book"], s.c.flatMap(([k, l]) => l.map(g => `<tr><th scope="row"><a href="/db/classes/?id=${k}">${esc(d.c[k][0])}</a></th><td class="num">${g[0] === g[1] ? g[0] : g[0] + "–" + g[1]}</td><td class="num">${g[2]}</td><td class="num">${num(g[3])}</td><td class="far">${g[4].map(b => d.i[b] ? a("items", b, d.i[b].n) : esc(b)).join(", ")}</td></tr>`)), "sort")
+      + "<h2>Who learns it</h2>" + table(["Class", "#Skill level", "#Your level", "#SP", "~Book"], s.c.flatMap(([k, l]) => l.map(g => `<tr><th scope="row"><a href="/db/classes/${k}">${esc(d.c[k][0])}</a></th><td class="num">${g[0] === g[1] ? g[0] : g[0] + "–" + g[1]}</td><td class="num">${g[2]}</td><td class="num">${num(g[3])}</td><td class="far">${g[4].map(b => d.i[b] ? a("items", b, d.i[b].n) : esc(b)).join(", ")}</td></tr>`)), "sort")
       + (rows.length > 1 && (loose.length || !same) ? "<h2>Levels</h2>" + table(["Level", ...same ? [] : ["Effect"], ...loose.map(c => "#" + c[1])], rows.map(([l, r]) => `<tr><th scope="row">${l}</th>${same ? "" : `<td>${esc(r[0])}</td>`}${loose.map(c => `<td class="num">${r[c[0]] ? c[2](r[c[0]]) : "–"}</td>`).join("")}</tr>`)) : "");
   }
 
