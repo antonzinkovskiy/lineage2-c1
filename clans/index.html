@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo -->
+<title>Клани сервера L2Fan, Lineage 2 C1 | L2Fan</title>
+<meta name="description" content="Усі клани українського сервера Lineage 2 C1 L2Fan: лідери, рівні, учасники, альянси й замки. Як створити клан і підняти його рівень.">
+<link rel="canonical" href="https://l2fan.pp.ua/clans/">
+<link rel="alternate" hreflang="uk" href="https://l2fan.pp.ua/clans/">
+<link rel="alternate" hreflang="en" href="https://l2fan.pp.ua/en/clans/">
+<link rel="alternate" hreflang="es" href="https://l2fan.pp.ua/es/clans/">
+<link rel="alternate" hreflang="zh" href="https://l2fan.pp.ua/zh/clans/">
+<link rel="alternate" hreflang="x-default" href="https://l2fan.pp.ua/en/clans/">
+<meta property="og:site_name" content="L2Fan">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Клани сервера L2Fan, Lineage 2 C1 | L2Fan">
+<meta property="og:description" content="Усі клани українського сервера Lineage 2 C1 L2Fan: лідери, рівні, учасники, альянси й замки. Як створити клан і підняти його рівень.">
+<meta property="og:url" content="https://l2fan.pp.ua/clans/">
+<meta property="og:image" content="https://l2fan.pp.ua/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<meta name="theme-color" content="#0d0704">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Spectral:wght@400;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#text" data-t="clanSkip">Одразу до тексту</a>
+
+<header class="top">
+  <a class="brand" href="/"><img src="/img/brand.webp" width="1100" height="184" alt="L2Fan, Lineage 2"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню" data-t-label="menu"><i></i></button>
+  <div class="menu" id="menu">
+    <nav aria-label="Розділи" data-t-label="sections">
+      <a href="/" data-t="navHome">Головна</a>
+      <a href="#clans" data-t="navClans">Клани</a>
+      <a href="#create" data-t="clanNavCreate">Створити клан</a>
+      <a href="#levels" data-t="clanNavLevels">Рівні клану</a>
+      <a href="/db/" data-t="navBase">База знань</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Мова сайту" data-t-label="language">
+      <a href="/clans/" aria-current="page" lang="uk" hreflang="uk">Українська</a>
+      <a href="/en/clans/" lang="en" hreflang="en">English</a>
+      <a href="/es/clans/" lang="es" hreflang="es">Español</a>
+      <a href="/zh/clans/" lang="zh" hreflang="zh">中文</a>
+    </div>
+  </div>
+  <a class="btn small" href="/#start" data-t="play">Грати</a>
+</header>
+
+<main>
+  <section class="text" id="text">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <h1 data-t="clanH1">Клани сервера L2Fan</h1>
+    <p data-t="clanIntro">Тут показані всі клани сервера: хто їх веде, скільки в них людей і що вони тримають. Список береться просто з гри та оновлюється раз на добу, вночі.</p>
+
+    <div id="clans" aria-live="polite">
+      <p id="clansWait" data-t="clanWait">Завантажуємо список…</p>
+      <div id="clansNone" hidden>
+        <h2 data-t="clanNone">Кланів ще немає</h2>
+        <p data-t="clanNoneText">Місце першого клану вільне. Збери друзів і створи його, і протягом доби він з’явиться на цій сторінці.</p>
+      </div>
+      <p id="clansFail" data-t="clanFail" hidden>Список зараз недоступний. Спробуй оновити сторінку за кілька хвилин.</p>
+      <div class="wide" id="clansList" hidden><table><thead><tr><th scope="col" data-t="clanName">Клан</th><th scope="col" data-t="clanLevel">Рівень</th><th scope="col" data-t="clanLeader">Лідер</th><th scope="col" data-t="clanMembers">Учасники</th><th scope="col" data-t="clanAlly">Альянс</th><th scope="col" data-t="clanHolds">Володіння</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <h2 id="create" data-t="clanNavCreate">Створити клан</h2>
+    <ol>
+      <li data-t="clanStep1">Дійди до 10 рівня й переконайся, що не перебуваєш в іншому клані.</li>
+      <li data-t="clanStep2">Поговори з головою гільдії в місті, наприклад із Grand Master або High Priest, і вибери створення клану.</li>
+      <li data-t="clanStep3">Впиши назву: від 2 до 16 латинських літер і цифр, без пробілів. Створення безкоштовне.</li>
+      <li data-t="clanStep4">Запрошуй людей: вибери гравця та натисни запрошення у вікні клану.</li>
+    </ol>
+    <p><span data-t="clanFind">Шукаєш, із ким зібратися? Напиши в</span> <a href="https://discord.gg/Kc6HYQgzNr" rel="noopener">Discord</a>.</p>
+
+    <h2 id="levels" data-t="clanNavLevels">Рівні клану</h2>
+    <p data-t="clanLevelsText">SP, адену й предмет віддає лідер клану. Емблему можна поставити з 3 рівня.</p>
+    <div class="wide"><table><thead><tr><th scope="col" data-t="clanLevel">Рівень</th><th scope="col" data-t="clanNeed">Що потрібно</th><th scope="col" data-t="clanMax">Учасників, до</th></tr></thead><tbody>
+      <tr><th scope="row">0</th><td data-t="clanNew">Створити клан</td><td>10</td></tr>
+      <tr><th scope="row">1</th><td>30 000 SP, 650 000 adena</td><td>15</td></tr>
+      <tr><th scope="row">2</th><td>150 000 SP, 2 500 000 adena</td><td>20</td></tr>
+      <tr><th scope="row">3</th><td>500 000 SP, <span lang="en">Proof of Blood</span></td><td>30</td></tr>
+      <tr><th scope="row">4</th><td>1 400 000 SP, <span lang="en">Alliance Manifesto</span></td><td>40</td></tr>
+      <tr><th scope="row">5</th><td>3 500 000 SP, <span lang="en">Seal of Aspiration</span></td><td>40</td></tr>
+    </tbody></table></div>
+    <a class="btn" href="/#start" data-t="heroPlay">Почати гру</a>
+  </section>
+</main>
+
+<footer><nav aria-label="Сторінки" data-t-label="sections"><a href="/" data-t="navHome">Головна</a><a href="/db/" data-t="navBase">База знань</a><a href="https://discord.gg/Kc6HYQgzNr" rel="noopener">Discord</a></nav><img src="/img/brand.webp" width="1100" height="184" alt="" loading="lazy"><p data-t="legal">Фанатський проєкт, не пов’язаний із NCSoft. Lineage II є торговельною маркою NCSoft Corporation.</p></footer>
+
+<script src="/config.js"></script>
+<script src="/clans.js"></script>
+<script src="/page.js"></script>
+</body>
+</html>
