@@ -1,9 +1,9 @@
 L2Fan 1
-launcher	196096	48303c4eef190489fef383473eb716b76a18aae6de684522b33ac0d2cd99d0c8	L2Fan.exe
-news	uk	У налаштуваннях гри, на вкладці відео, з'явилася галочка «No HD Textures»: вона одразу показує звичайні текстури замість HD, без перезапуску гри.
-news	en	The game options, video tab, have a new box "No HD Textures": it shows the usual textures instead of the HD ones at once, without a restart.
-news	es	En las opciones del juego, pestaña de vídeo, hay una casilla nueva «No HD Textures»: muestra al instante las texturas normales en lugar de las HD, sin reiniciar.
-news	zh	游戏设置的视频页新增“No HD Textures”选项：无需重启即可立即用普通贴图代替高清贴图。
+launcher	198144	be66df1f7875a2b84bd46976f9954a396747eb115c48e25bbe7f6ba890fe75f1	L2Fan.exe
+news	uk	Нова кнопка «У браузері» праворуч від Discord відкриває гру у вкладці браузера: логін і персонажі ті самі.
+news	en	The new button "In browser" to the right of Discord opens the game in a browser tab: same login and characters.
+news	es	El nuevo botón «En navegador», a la derecha de Discord, abre el juego en una pestaña del navegador: misma cuenta y personajes.
+news	zh	Discord 右侧的新按钮“网页版”可在浏览器标签页中打开游戏：账号和角色相同。
 file	StaticMeshes/Aden_Village_S.usx	10287634	fc847c2393786ca7aa8c54c9e3fe71ba00de4a03f18074ab201a54c49f7d33c3
 patch	ceb03673ef88524403ae2c0947043d295d689b338a9498e7d60953fe2328e948	ceb03673ef88-fc847c239378.gz
 file	StaticMeshes/Dion_NorthVillage_S.usx	3754794	29ebc1b551b61b3d6c0b84bd3810a3ec4d0450bf390c8c6ad713b09b0ba58b86
