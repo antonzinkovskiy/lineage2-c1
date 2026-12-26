@@ -9,7 +9,7 @@
   // The language picked by hand stays; index.html reads it.
   $$(".langs a").forEach(a => a.addEventListener("click", () => { try { localStorage.pickedLang = a.lang } catch {} }));
 
-  const links = $$(".rail a, .menu nav a");
+  const links = $$(".rail a, .menu nav a").filter(a => a.hash);
   const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && links.forEach(a => a.hash === "#" + e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"))), { rootMargin: "-50% 0px -49% 0px" });
   $$("main section").forEach(s => spy.observe(s));
 

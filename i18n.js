@@ -4,7 +4,7 @@ window.I18N = {
   en: {
     pageTitle: "Lineage 2 Chronicle 1 (C1) server x3, no donations | L2Fan",
     skip: "Skip to the client download", menu: "Menu", sections: "Sections", language: "Site language", quick: "Quick navigation",
-    navHome: "Home", navWhy: "Why us", navWorld: "World", navStart: "How to start", navAbout: "About", play: "Play",
+    navHome: "Home", navWhy: "Why us", navWorld: "World", navStart: "How to start", navAbout: "About", navBase: "Database", play: "Play",
     railHome: "Start", railHomeSub: "Home page", railWhySub: "Why play here", railWorldSub: "Raid bosses", railStartSub: "Three steps", railAboutSub: "Information",
     server: "Free server", heroText: "Lineage 2 of the first chronicle, Harbingers of War: rates x3, no wipes, no donations. Five races, castle sieges and a clan you would follow to a dragon.", heroPlay: "Start playing", heroAlt: "Dark elf with a sword",
     whySub: "Why play with us?", whyTitle: "Our strengths",
@@ -45,7 +45,7 @@ window.I18N = {
   es: {
     pageTitle: "Servidor Lineage 2 Chronicle 1 (C1) x3 sin donaciones | L2Fan",
     skip: "Ir a la descarga del cliente", menu: "Menú", sections: "Secciones", language: "Idioma del sitio", quick: "Navegación rápida",
-    navHome: "Inicio", navWhy: "Ventajas", navWorld: "Mundo", navStart: "Cómo empezar", navAbout: "El servidor", play: "Jugar",
+    navHome: "Inicio", navWhy: "Ventajas", navWorld: "Mundo", navStart: "Cómo empezar", navAbout: "El servidor", navBase: "Base de datos", play: "Jugar",
     railHome: "Comienzo", railHomeSub: "Página principal", railWhySub: "Por qué jugar aquí", railWorldSub: "Jefes de raid", railStartSub: "Tres pasos", railAboutSub: "Información",
     server: "Servidor gratuito", heroText: "Lineage 2 de la primera crónica, Harbingers of War: ratios x3, sin wipes ni donaciones. Cinco razas, asedios y un clan con el que ir a por un dragón.", heroPlay: "Empezar a jugar", heroAlt: "Elfa oscura con una espada",
     whySub: "¿Por qué jugar con nosotros?", whyTitle: "Nuestras ventajas",
@@ -86,7 +86,7 @@ window.I18N = {
   zh: {
     pageTitle: "天堂2 C1 私服 x3 倍率，不删档、无充值 | L2Fan",
     skip: "跳到客户端下载", menu: "菜单", sections: "栏目", language: "网站语言", quick: "快速导航",
-    navHome: "首页", navWhy: "特色", navWorld: "世界", navStart: "开始游戏", navAbout: "关于我们", play: "开始",
+    navHome: "首页", navWhy: "特色", navWorld: "世界", navStart: "开始游戏", navAbout: "关于我们", navBase: "资料库", play: "开始",
     railHome: "首页", railHomeSub: "返回顶部", railWhySub: "为什么选择我们", railWorldSub: "首领怪物", railStartSub: "只需三步", railAboutSub: "服务器介绍",
     server: "免费服务器", heroText: "《天堂2》最初的篇章 Harbingers of War：x3 倍率，不删档，无充值。五大种族、攻城战，还有值得一起去屠龙的血盟。", heroPlay: "开始游戏", heroAlt: "持剑的黑暗精灵",
     whySub: "为什么来这里玩？", whyTitle: "我们的特色",
