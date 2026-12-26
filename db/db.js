@@ -1,0 +1,133 @@
+// Knowledge base: search over everything, filters of the lists, the page of one monster or item (?id=).
+(() => {
+  const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const ver = document.currentScript.dataset.ver;
+  let load; const data = () => load ||= fetch("/db/data.json?v=" + ver).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(x => { load = null; throw x; });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const num = v => String(v).replace(/\B(?=(\d{3})+$)/g, ",");
+  const pct = v => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v >= .1 ? v.toFixed(2) : v >= .01 ? v.toFixed(3) : v.toFixed(4)) + "%";
+  const a = (kind, id, name) => `<a href="/db/${kind}/?id=${id}">${esc(name)}</a>`;
+  const plain = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+  // ---- search
+  const box = $("#find"), hits = $("#hits"); let index, at = -1;
+  const close = () => { hits.hidden = true; at = -1; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); };
+  const all = d => index ||= [
+    ...Object.entries(d.m).map(([i, m]) => ({ n: m.n, u: "/db/monsters/?id=" + i, t: `monster, level ${m.l}` })),
+    ...Object.entries(d.i).map(([i, t]) => ({ n: t.n, u: "/db/items/?id=" + i, t: t.k.toLowerCase() + (t.c ? ", " + t.c : "") })),
+    ...Object.entries(d.q).map(([i, q]) => ({ n: q[0], u: "/db/quests/#q" + i, t: "quest" + (q[1] ? `, level ${q[1]}` : "") })),
+    ...Object.entries(d.l).map(([i, l]) => ({ n: l[0], u: "/db/locations/#" + i, t: "location" + (l[1] ? `, level ${l[1]}–${l[2]}` : "") }))].map(x => ({ ...x, k: plain(x.n) }));
+  async function search() {
+    const q = plain(box.value); if (q.length < 2) { if (/[^\x00-\x7f]/.test(box.value)) return show("Type the English name, as in the game."); return close(); }
+    let list; try { list = all(await data()); } catch { return show("The database did not load. Refresh the page."); }
+    if (q !== plain(box.value)) return;
+    const w = q.split(" "), rank = x => x.k === q ? 0 : x.k.startsWith(q) ? 1 : (" " + x.k).includes(" " + q) ? 2 : 3;
+    const got = list.filter(x => w.every(y => x.k.includes(y))).sort((x, y) => rank(x) - rank(y) || x.k.length - y.k.length).slice(0, 30);
+    if (!got.length) return show("Nothing found. Check the spelling.");
+    hits.innerHTML = got.map((x, i) => `<li role="option" id="hit${i}" aria-selected="false"><a href="${x.u}" tabindex="-1"><b>${esc(x.n)}</b><span>${esc(x.t)}</span></a></li>`).join("");
+    hits.hidden = false; at = -1; box.setAttribute("aria-expanded", "true");
+  }
+  function show(text) { hits.innerHTML = `<li class="none">${text}</li>`; hits.hidden = false; at = -1; box.setAttribute("aria-expanded", "true"); }
+  function pick(i) { const o = $$("[role=option]", hits); if (!o.length) return; at = (i + o.length) % o.length; o.forEach((x, k) => x.setAttribute("aria-selected", k === at)); o[at].scrollIntoView({ block: "nearest" }); box.setAttribute("aria-activedescendant", o[at].id); }
+  box.addEventListener("input", search); box.addEventListener("focus", () => box.value && search());
+  box.addEventListener("keydown", e => { if (e.key === "ArrowDown") { e.preventDefault(); pick(at + 1); } else if (e.key === "ArrowUp") { e.preventDefault(); pick(at < 0 ? -1 : at - 1); } else if (e.key === "Escape") close(); });
+  box.form.addEventListener("submit", async e => { e.preventDefault(); await search(); const o = $$("#hits a"); if (o.length) { const u = o[Math.max(0, at)]; close(); u.click(); } });
+  document.addEventListener("click", e => e.target.closest(".find") && !e.target.closest("#hits a") || close());
+
+  // ---- lists
+  $$(".sort").forEach(sortable);
+  function sortable(t) {
+    $$("thead th", t).forEach((h, c) => {
+      const b = document.createElement("button"); b.type = "button"; b.append(...h.childNodes); h.append(b);
+      b.onclick = () => {
+        const up = h.getAttribute("aria-sort") !== "ascending", key = r => { const x = r.cells[c]; return x.dataset.v ?? x.textContent.trim(); };
+        $$("th", h.parentNode).forEach(x => x.removeAttribute("aria-sort")); h.setAttribute("aria-sort", up ? "ascending" : "descending");
+        t.tBodies[0].append(...[...t.tBodies[0].rows].sort((x, y) => key(x).localeCompare(key(y), "en", { numeric: true }) * (up ? 1 : -1)));
+      };
+    });
+  }
+  const sift = $(".sift"); let filtered;
+  if (sift) {
+    const rows = $$(".list tbody tr, .quests details"), quests = !!$(".quests"), f = sift.elements;
+    const run = () => {
+      const from = +f.from?.value || 0, to = +f.to?.value || 999, g = f.g.value, c = f.c?.value ?? "*", r = f.r?.value; let n = 0;
+      const seen = new Set; rows.forEach(x => { const d = x.dataset, ok = (!f.at?.value || d.l && +d.l <= +f.at.value + 3 && +d.h >= +f.at.value - 3) && (!d.l || +d.l >= from && +d.l <= to) && (!g || d.g === g) && (c === "*" || d.c === c) && (!r || !d.r || d.r.split(" ").includes(r)); x.hidden = !ok; n += ok; if (ok) seen.add(x.id); });
+      filtered?.(seen);
+      $("output", sift).textContent = n ? (n < rows.length ? `Showing ${n} of ${rows.length}` : "") : "Nothing matches. Loosen the filter.";
+    };
+    sift.addEventListener("input", run); sift.addEventListener("submit", e => e.preventDefault()); run();
+    if (quests) { const open = () => { const q = location.hash && document.getElementById(location.hash.slice(1)); if (q && q.matches("details")) { q.hidden = false; q.open = true; q.scrollIntoView({ behavior: "instant" }); } }; addEventListener("hashchange", open); open(); }
+  }
+
+  // ---- the map of the locations: the filter below works on it too
+  const world = $("#map");
+  if (world) {
+    const side = $("aside", world), row = id => document.getElementById(id);
+    const marks = $$(".quests details").map(r => ({ id: r.id, name: $("h2", r).textContent, note: r.dataset.l ? $("summary span", r).textContent : "", kind: r.dataset.g, x: +r.dataset.x, y: +r.dataset.y }));
+    const pick = m => { marks.forEach(k => k.on = k === m); map.draw(); side.hidden = !m; if (!m) return; const r = row(m.id); $("h2", side).textContent = m.name; $(".sub", side).textContent = $("summary span:last-child", r).textContent + (m.note ? ", level " + m.note : ""); $("div", side).innerHTML = $("dl", r).outerHTML; side.scrollTop = 0; map.show(m); };
+    const map = worldMap(world, { marks, open: pick });
+    map.all();
+    $(".shut", side).onclick = () => pick(null);
+    filtered = seen => { marks.forEach(m => m.off = !seen.has(m.id)); map.draw(); }; sift.dispatchEvent(new Event("input"));
+    $$(".show").forEach(b => b.onclick = () => { const m = marks.find(k => k.id === b.closest("details").id); m.off = false; pick(m); map.go(m, Math.max(map.scale, .7)); world.scrollIntoView({ block: "center" }); });
+    const loc = $(".loc"); let me;
+    loc.addEventListener("submit", e => { e.preventDefault(); const n = loc.elements.xy.value.match(/-?\d+/g)?.map(Number) || [], out = $("output", loc);
+      if (n.length < 2 || n[0] < -131072 || n[0] > 196608 || n[1] < -262144 || n[1] > 262144) return out.textContent = "Enter two numbers, x and y, for example -84318, 244579.";
+      if (me) map.drop(me); me = map.add({ x: n[0], y: n[1], name: "You are here" }); const near = marks.map(m => [Math.hypot(m.x - n[0], m.y - n[1]), m]).sort((a, b) => a[0] - b[0])[0][1]; out.textContent = "Nearest place: " + near.name; });
+  }
+
+  // ---- one monster or item
+  const card = $(".card"), id = new URLSearchParams(location.search).get("id");
+  if (card && id) data().then(d => {
+    const kind = card.dataset.kind, x = d[kind][id];
+    const back = `<a class="back" href="./">${kind === "m" ? "All monsters" : "All items"}</a>`;
+    if (!x) { card.innerHTML = back + "<h1>There is no such entry</h1><p>Try the search at the top of the page.</p>"; return; }
+    document.title = x.n + (kind === "m" ? `, level ${x.l}: drop and spoil` : ": where to get") + " | Lineage 2 C1, L2Fan";
+    $("link[rel=canonical]").href = "https://l2fan.pp.ua" + location.pathname + "?id=" + id;
+    card.innerHTML = back + (kind === "m" ? monster(d, x) : item(d, x, id)); $$(".sort", card).forEach(sortable);
+    const world = $(".world", card);
+    if (world) {
+      const slug = s => Object.keys(d.l).find(k => d.l[k][0] === s);
+      // A dungeon may lie under the sea at the edge of the world: then its entrance is shown.
+      const pins = x.p.map(p => { const l = d.l[slug(p[0])], far = !p[3] || l && Math.hypot(p[3] - l[3], p[4] - l[4]) > 60000; return { x: far ? l[3] : p[3], y: far ? l[4] : p[4], name: p[0], note: "×" + p[2] }; });
+      worldMap(world, { pins }).fit(pins);
+    }
+  }).catch(() => { card.innerHTML = '<h1>The database did not load</h1><p>Refresh the page.</p>'; });
+
+  const facts = l => `<dl class="facts">${l.filter(x => x[1] != null && x[1] !== "").map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const table = (heads, rows, cls = "") => `<div class="wide"><table class="${cls}"><thead><tr>${heads.map(h => h[0] === "~" ? `<th scope="col" class="far">${h.slice(1)}</th>` : h[0] === "#" ? `<th scope="col" class="num">${h.slice(1)}</th>` : `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  const many = (a, b) => b > 1 ? (a < b ? `${num(a)}–${num(b)}` : num(b)) : "1";
+  const time = s => s >= 3600 ? `${+(s / 3600).toFixed(1)} h` : s >= 120 ? `${+(s / 60).toFixed(1)} min` : `${s} s`;
+  const slug = s => s.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const spot = p => `<a href="/db/locations/#${slug(p[0])}">${esc(p[0])}</a>` + (p[1] ? ", " + p[1] : "");
+  const quests = (d, l) => `<ul>${l.map(q => `<li><a href="/db/quests/#q${q}">${esc(d.q[q][0])}</a>${d.q[q][1] ? `, level ${d.q[q][1]}` : ""}</li>`).join("")}</ul>`;
+
+  function monster(d, m) {
+    const goods = l => l.length ? table(["Item", "#Amount", "#Chance"], l.map(([i, a1, b1, c]) => `<tr><th scope="row">${a("items", i, d.i[i].n)}</th><td class="num">${many(a1, b1)}</td><td class="num">${pct(c)}</td></tr>`)) : "<p>Nothing.</p>";
+    return `<h1>${esc(m.n)}</h1><p class="sub">${m.b ? "Raid boss" : "Monster"}, level ${m.l}${m.b ? "" : m.g ? ", aggressive" : ", does not attack first"}</p>`
+      + facts([["HP", num(m.h)], ["EXP", num(m.e)], ["SP", num(m.s)], ["P. Atk. / M. Atk.", m.a[0] + " / " + m.a[1]], ["P. Def. / M. Def.", m.a[2] + " / " + m.a[3]], ["Respawn", m.r ? time(m.r) : null]])
+      + `<h2>Drop</h2>${goods(m.d)}<h2>Spoil</h2>${goods(m.o)}<h2>Where it lives</h2>`
+      + (m.p.length ? '<div class="world"></div>' + table(["Place", "#How many", "#Coordinates"], m.p.slice(0, 12).map(p => `<tr><th scope="row">${spot(p)}</th><td class="num">${p[2]}</td><td class="num">${p[3] ? p[3] + ", " + p[4] : ""}</td></tr>`)) + "<p>The <code>/loc</code> command shows your own coordinates in the game.</p>" : "<p>Appears only during a quest.</p>")
+      + (m.q ? `<h2>Needed for quests</h2>${quests(d, m.q)}` : "");
+  }
+
+  function item(d, t, id) {
+    const from = { d: [], o: [] };
+    for (const [i, m] of Object.entries(d.m)) for (const k of ["d", "o"]) for (const x of m[k]) if (x[0] == id) from[k].push([i, m, x]);
+    const mobs = l => table(["Monster", "#Level", "#Amount", "#Chance", "~Where it lives"], l.sort((x, y) => y[2][3] - x[2][3] || x[1].l - y[1].l).map(([i, m, x]) => `<tr><th scope="row">${a("monsters", i, m.n)}${m.b ? "<em>boss</em>" : ""}</th><td class="num">${m.l}</td><td class="num">${many(x[1], x[2])}</td><td class="num" data-v="${x[3].toFixed(4)}">${pct(x[3])}</td><td class="far">${m.p.length ? spot(m.p[0]) : "during a quest"}</td></tr>`), "sort");
+    const list = l => l.map(([i, c]) => `${d.i[i] ? a("items", i, d.i[i].n) : i} ×${num(c)}`).join(", ");
+    let h = `<h1>${esc(t.n)}</h1><p class="sub">${esc(t.k)}${t.c ? ", grade " + t.c : ""}</p>` + facts([...(t.s || []), ["Weight", t.w && num(t.w)], ["Base price", t.p && num(t.p) + " adena"]]), any = false;
+    const part = (title, body) => { h += `<h2>${title}</h2>${body}`; any = true; };
+    if (from.d.length) part("Dropped by", mobs(from.d));
+    if (from.o.length) part("Spoiled from", mobs(from.o));
+    if (t.b) part("Sold by", `<ul>${Object.entries(t.b.reduce((o, [n, p]) => ((o[p] ||= []).push(n), o), {})).map(([p, n]) => `<li><span>${esc(p)}: ${esc(n.join(", "))}</span></li>`).join("")}</ul>`);
+    if (t.x) part("Exchange", `<ul>${t.x.map(([c, give, who]) => `<li>${c > 1 ? "×" + num(c) + " for " : "For "}${list(give)}, at <span>${esc([...new Set(who.map(w => w.join(", ")))].join("; "))}</span></li>`).join("")}</ul>`);
+    if (t.r) part("Crafting", t.r.map(([r, lv, ok, c, ing, dw]) => `<p>${a("items", r, d.i[r].n)}, ${dw ? "dwarven craft" : "common craft"} level ${lv}, success ${ok}%${c > 1 ? ", makes ×" + num(c) : ""}.</p>` + table(["Material", "#Amount"], ing.map(([i, n]) => `<tr><th scope="row">${d.i[i] ? a("items", i, d.i[i].n) : i}</th><td class="num">${num(n)}</td></tr>`))).join(""));
+    const makes = Object.entries(d.i).filter(([, y]) => y.r?.some(r => r[0] == id));
+    if (makes.length) part("This recipe makes", `<ul>${makes.map(([i, y]) => `<li>${a("items", i, y.n)}</li>`).join("")}</ul>`);
+    if (t.t) part("Armor set", t.t.map(([n, parts, bonus]) => `<p><b>${esc(n)}</b>: ${parts.map(i => d.i[i] ? a("items", i, d.i[i].n) : i).join(", ")}. Bonus: <span>${esc(bonus)}</span>.</p>`).join(""));
+    if (t.q) part("Quest reward", quests(d, t.q));
+    if (t.u) h += `<h2>Used to craft</h2><ul>${t.u.map(i => `<li>${a("items", i, d.i[i].n)}</li>`).join("")}</ul>`;
+    return h + (any ? "" : "<h2>Where to get</h2><p>From crystallizing weapons, armor and jewelry of the same grade.</p>");
+  }
+})();
