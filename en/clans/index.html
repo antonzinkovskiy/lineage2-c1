@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo -->
+<title>Clans of the L2Fan server, Lineage 2 C1 | L2Fan</title>
+<meta name="description" content="All clans of the L2Fan Lineage 2 Chronicle 1 server: leaders, levels, members, alliances, castles. How to create a clan and raise its level.">
+<link rel="canonical" href="https://l2fan.pp.ua/en/clans/">
+<link rel="alternate" hreflang="uk" href="https://l2fan.pp.ua/clans/">
+<link rel="alternate" hreflang="en" href="https://l2fan.pp.ua/en/clans/">
+<link rel="alternate" hreflang="es" href="https://l2fan.pp.ua/es/clans/">
+<link rel="alternate" hreflang="zh" href="https://l2fan.pp.ua/zh/clans/">
+<link rel="alternate" hreflang="x-default" href="https://l2fan.pp.ua/en/clans/">
+<meta property="og:site_name" content="L2Fan">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Clans of the L2Fan server, Lineage 2 C1 | L2Fan">
+<meta property="og:description" content="All clans of the L2Fan Lineage 2 Chronicle 1 server: leaders, levels, members, alliances, castles. How to create a clan and raise its level.">
+<meta property="og:url" content="https://l2fan.pp.ua/en/clans/">
+<meta property="og:image" content="https://l2fan.pp.ua/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<meta name="theme-color" content="#0d0704">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Spectral:wght@400;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#text" data-t="clanSkip">Skip to the text</a>
+
+<header class="top">
+  <a class="brand" href="/en/"><img src="/img/brand.webp" width="1100" height="184" alt="L2Fan, Lineage 2"></a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-t-label="menu"><i></i></button>
+  <div class="menu" id="menu">
+    <nav aria-label="Sections" data-t-label="sections">
+      <a href="/en/" data-t="navHome">Home</a>
+      <a href="#clans" data-t="navClans">Clans</a>
+      <a href="#create" data-t="clanNavCreate">Create a clan</a>
+      <a href="#levels" data-t="clanNavLevels">Clan levels</a>
+      <a href="/db/" data-t="navBase">Database</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Site language" data-t-label="language">
+      <a href="/clans/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/en/clans/" aria-current="page" lang="en" hreflang="en">English</a>
+      <a href="/es/clans/" lang="es" hreflang="es">Español</a>
+      <a href="/zh/clans/" lang="zh" hreflang="zh">中文</a>
+    </div>
+  </div>
+  <a class="btn small" href="/en/#start" data-t="play">Play</a>
+</header>
+
+<main>
+  <section class="text" id="text">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <h1 data-t="clanH1">Clans of the L2Fan server</h1>
+    <p data-t="clanIntro">Every clan on the server is listed here: who leads it, how many people it has and what it holds. The list comes straight from the game and is updated once a day, at night.</p>
+
+    <div id="clans" aria-live="polite">
+      <p id="clansWait" data-t="clanWait">Loading the list…</p>
+      <div id="clansNone" hidden>
+        <h2 data-t="clanNone">No clans yet</h2>
+        <p data-t="clanNoneText">The place of the first clan is free. Gather your friends and create it, and within a day it will appear on this page.</p>
+      </div>
+      <p id="clansFail" data-t="clanFail" hidden>The list is not available right now. Try to reload the page in a few minutes.</p>
+      <div class="wide" id="clansList" hidden><table><thead><tr><th scope="col" data-t="clanName">Clan</th><th scope="col" data-t="clanLevel">Level</th><th scope="col" data-t="clanLeader">Leader</th><th scope="col" data-t="clanMembers">Members</th><th scope="col" data-t="clanAlly">Alliance</th><th scope="col" data-t="clanHolds">Holdings</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <h2 id="create" data-t="clanNavCreate">Create a clan</h2>
+    <ol>
+      <li data-t="clanStep1">Reach level 10 and make sure you are not in another clan.</li>
+      <li data-t="clanStep2">Talk to the head of a guild in town, for example a Grand Master or a High Priest, and choose to create a clan.</li>
+      <li data-t="clanStep3">Enter a name: 2 to 16 Latin letters and digits, no spaces. Creating a clan is free.</li>
+      <li data-t="clanStep4">Invite people: select a player and press the invitation in the clan window.</li>
+    </ol>
+    <p><span data-t="clanFind">Looking for people to play with? Write in</span> <a href="https://discord.gg/Kc6HYQgzNr" rel="noopener">Discord</a>.</p>
+
+    <h2 id="levels" data-t="clanNavLevels">Clan levels</h2>
+    <p data-t="clanLevelsText">The clan leader pays the SP, the adena and the item. A crest can be set from level 3.</p>
+    <div class="wide"><table><thead><tr><th scope="col" data-t="clanLevel">Level</th><th scope="col" data-t="clanNeed">What it takes</th><th scope="col" data-t="clanMax">Members, up to</th></tr></thead><tbody>
+      <tr><th scope="row">0</th><td data-t="clanNew">Create the clan</td><td>10</td></tr>
+      <tr><th scope="row">1</th><td>30 000 SP, 650 000 adena</td><td>15</td></tr>
+      <tr><th scope="row">2</th><td>150 000 SP, 2 500 000 adena</td><td>20</td></tr>
+      <tr><th scope="row">3</th><td>500 000 SP, <span lang="en">Proof of Blood</span></td><td>30</td></tr>
+      <tr><th scope="row">4</th><td>1 400 000 SP, <span lang="en">Alliance Manifesto</span></td><td>40</td></tr>
+      <tr><th scope="row">5</th><td>3 500 000 SP, <span lang="en">Seal of Aspiration</span></td><td>40</td></tr>
+    </tbody></table></div>
+    <a class="btn" href="/en/#start" data-t="heroPlay">Start playing</a>
+  </section>
+</main>
+
+<footer><nav aria-label="Sections" data-t-label="sections"><a href="/en/" data-t="navHome">Home</a><a href="/db/" data-t="navBase">Database</a><a href="https://discord.gg/Kc6HYQgzNr" rel="noopener">Discord</a></nav><img src="/img/brand.webp" width="1100" height="184" alt="" loading="lazy"><p data-t="legal">A fan project, not affiliated with NCSoft. Lineage II is a trademark of NCSoft Corporation.</p></footer>
+
+<script src="/config.js"></script>
+<script src="/clans.js"></script>
+<script src="/page.js"></script>
+</body>
+</html>
