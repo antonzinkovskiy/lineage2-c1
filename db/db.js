@@ -96,7 +96,7 @@
     if (world) {
       const slug = s => Object.keys(d.l).find(k => d.l[k][0] === s);
       // A dungeon may lie under the sea at the edge of the world: then its entrance is shown.
-      const pins = x.p.map(p => { const l = d.l[slug(p[0])], far = !p[3] || l && Math.hypot(p[3] - l[3], p[4] - l[4]) > 60000; return { x: far ? l[3] : p[3], y: far ? l[4] : p[4], name: p[0], note: "×" + p[2] }; });
+      const pins = x.p.map(p => { const l = d.l[slug(p[0])], far = !p[3] || l && Math.hypot(p[3] - l[3], p[4] - l[4]) > 60000; return { x: far ? l[3] : p[3], y: far ? l[4] : p[4], name: p[0], note: x.b === 2 || x.f ? "" : "×" + p[2] }; });
       worldMap(world, { pins }).fit(pins);
     }
   }).catch(() => { card.innerHTML = '<h1>The database did not load</h1><p>Refresh the page.</p>'; });
@@ -110,11 +110,12 @@
   const quests = (d, l) => `<ul>${l.map(q => `<li><a href="/db/quests/#q${q}">${esc(d.q[q][0])}</a>${d.q[q][1] ? `, level ${d.q[q][1]}` : ""}</li>`).join("")}</ul>`;
 
   function monster(d, m) {
+    const roams = m.b === 2 || m.f; // One of the places at a time: numbers added up over the places would mislead.
     const goods = l => l.length ? table(["Item", "#Amount", "#Chance"], l.map(([i, a1, b1, c]) => `<tr><th scope="row">${a("items", i, d.i[i].n)}</th><td class="num">${many(a1, b1)}</td><td class="num">${pct(c)}</td></tr>`)) : "<p>Nothing.</p>";
-    return `<h1>${esc(m.n)}</h1><p class="sub">${m.b ? "Raid boss" : "Monster"}, level ${m.l}${m.b ? "" : m.g ? ", aggressive" : ", does not attack first"}</p>`
-      + facts([["HP", num(m.h)], ["EXP", num(m.e)], ["SP", num(m.s)], ["P. Atk. / M. Atk.", m.a[0] + " / " + m.a[1]], ["P. Def. / M. Def.", m.a[2] + " / " + m.a[3]], ["Respawn", m.r ? time(m.r) : null]])
-      + `<h2>Drop</h2>${goods(m.d)}<h2>Spoil</h2>${goods(m.o)}<h2>Where it lives</h2>`
-      + (m.p.length ? '<div class="world"></div>' + table(["Place", "#How many", "#Coordinates"], m.p.slice(0, 12).map(p => `<tr><th scope="row">${spot(p)}</th><td class="num">${p[2]}</td><td class="num">${p[3] ? p[3] + ", " + p[4] : ""}</td></tr>`)) + "<p>The <code>/loc</code> command shows your own coordinates in the game.</p>" : "<p>Appears only during a quest.</p>")
+    return `<h1>${esc(m.n)}</h1><p class="sub">${["Monster", "Epic boss", "Boss of the open world"][m.b]}, level ${m.l}${m.b ? "" : m.g ? ", aggressive" : ", does not attack first"}</p>`
+      + facts([["HP", num(m.h)], ["EXP", num(m.e)], ["SP", num(m.s)], ["P. Atk. / M. Atk.", m.a[0] + " / " + m.a[1]], ["P. Def. / M. Def.", m.a[2] + " / " + m.a[3]], ["Resists", m.t?.[0]], ["Weak to", m.t?.[1]], ["Respawn", m.w ? [...new Set(m.w.map(s => s / 3600))].join("–") + " h" : m.r ? time(m.r) : null], ["Belongs to", m.f ? a("monsters", m.f, d.m[m.f].n) : null]])
+      + `<h2>Drop</h2>${goods(m.d)}<h2>Spoil</h2>${goods(m.o)}<h2>Where it lives</h2>` + (m.b === 2 && m.p.length + (m.p[0]?.[2] > 1) > 1 ? "<p>Usually there is only one in the world, at one of these places.</p>" : m.f ? "<p>Comes together with its boss, at one of these places.</p>" : "")
+      + (m.p.length ? '<div class="world"></div>' + table(["Place", ...roams ? [] : ["#How many"], "#Coordinates"], m.p.slice(0, 12).map(p => `<tr><th scope="row">${spot(p)}</th>${roams ? "" : `<td class="num">${p[2]}</td>`}<td class="num">${p[3] ? p[3] + ", " + p[4] : ""}</td></tr>`)) + "<p>The <code>/loc</code> command shows your own coordinates in the game.</p>" : "<p>Appears only during a quest.</p>")
       + (m.q ? `<h2>Needed for quests</h2>${quests(d, m.q)}` : "");
   }
 
