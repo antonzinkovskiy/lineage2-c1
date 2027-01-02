@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://l2fan.pp.ua/sitemap.xml
+Sitemap: https://l2fan.pp.ua/h5/sitemap.xml
